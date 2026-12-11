@@ -461,6 +461,7 @@ function formAcceso(cual){
   $("#r-tit").textContent = act ? "Activa tu cuenta" : "Recuperar contraseña";
   $("#r-sub").textContent = act ? "Escribe tu correo institucional. Te enviaremos un código de 6 dígitos para que crees tu contraseña."
                                 : "Te enviaremos un código de 6 dígitos a tu correo institucional para crear una contraseña nueva.";
+  $("#f-rec").dataset.enlace = ""; $("#r-code").classList.remove("hidden"); $("label[for=r-code]").classList.remove("hidden"); $("#r-reenviar").parentElement.classList.remove("hidden");
   $("#r-paso1").classList.remove("hidden"); $("#r-paso2").classList.add("hidden");
   $("#r-p1").classList.add("on"); $("#r-p2").classList.remove("on");
   $("#r-mail").value = $("#l-mail").value; msg($("#r-msg"), "");
@@ -496,11 +497,11 @@ async function enviarCodigo(){
   const email = $("#r-mail").value.trim().toLowerCase(), m = $("#r-msg");
   if (!email.endsWith(DOMINIO)) return msg(m, "Usa tu correo institucional terminado en " + DOMINIO + ".", "err");
   $("#r-enviar").disabled = true; msg(m, "Enviando código…");
-  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
   $("#r-enviar").disabled = false;
   if (error) return msg(m, /rate|seconds/i.test(error.message) ? "Ya pediste un código hace poco. Espera un minuto e inténtalo de nuevo." : "No se pudo enviar el código: " + error.message, "err");
   $("#r-paso1").classList.add("hidden"); $("#r-paso2").classList.remove("hidden"); $("#r-p2").classList.add("on");
-  msg(m, "Listo. Revisa " + email + " (también la carpeta de spam). El código vence en 1 hora.", "ok");
+  msg(m, "Listo. Revisa " + email + " (también spam). Escribe aquí el código de 6 dígitos, o abre el enlace del correo en este mismo equipo.", "ok");
   esperaReenvio(); $("#r-code").focus(); reglas();
 }
 $("#r-enviar").onclick = enviarCodigo;
@@ -520,12 +521,16 @@ $("#f-rec").onsubmit = async e => {
   if ($("#r-paso2").classList.contains("hidden")) return enviarCodigo();
   const email = $("#r-mail").value.trim().toLowerCase(), token = $("#r-code").value.trim(), p1 = $("#r-p1i").value, p2 = $("#r-p2i").value, m = $("#r-msg");
   const r = evaluar(p1);
-  if (token.length !== 6) return msg(m, "Escribe el código de 6 dígitos que llegó a tu correo.", "err");
+  const porEnlace = $("#f-rec").dataset.enlace === "1";
+  if (!porEnlace && token.length !== 6) return msg(m, "Escribe el código de 6 dígitos que llegó a tu correo.", "err");
   if (!r.largo || !r.mayNum) return msg(m, "La contraseña debe tener al menos 8 caracteres, una mayúscula y un número.", "err");
   if (p1 !== p2) return msg(m, "Las dos contraseñas no coinciden.", "err");
   $("#r-guardar").disabled = true; msg(m, "Verificando código…");
-  let v = await sb.auth.verifyOtp({ email, token, type: "email" });
-  if (v.error) v = await sb.auth.verifyOtp({ email, token, type: "signup" });
+  let v = { data: {}, error: null };
+  if (!porEnlace) {
+    v = await sb.auth.verifyOtp({ email, token, type: "email" });
+    if (v.error) v = await sb.auth.verifyOtp({ email, token, type: "signup" });
+  }
   if (v.error) { $("#r-guardar").disabled = false; return msg(m, "Código incorrecto o vencido. Pide uno nuevo.", "err"); }
   msg(m, "Guardando tu contraseña…");
   const u = await sb.auth.updateUser({ password: p1 });
@@ -536,6 +541,18 @@ $("#f-rec").onsubmit = async e => {
   await entrar(u.data.user || v.data.user);
   toast("Contraseña guardada. Desde ahora ingresa con tu correo y esta contraseña.");
 };
+
+function crearClaveTrasEnlace(email){
+  formAcceso("activar");
+  $("#f-rec").dataset.enlace = "1";
+  $("#r-tit").textContent = "Crea tu contraseña";
+  $("#r-sub").textContent = "Tu correo quedó verificado. Elige la contraseña con la que entrarás desde ahora.";
+  $("#r-mail").value = email;
+  $("#r-paso1").classList.add("hidden"); $("#r-paso2").classList.remove("hidden"); $("#r-p2").classList.add("on");
+$("#r-code").classList.add("hidden"); $("label[for=r-code]").classList.add("hidden");
+  $("#r-reenviar").parentElement.classList.add("hidden");
+  reglas(); setTimeout(() => $("#r-p1i").focus(), 30);
+}
 
 /* ───────── Sesión ───────── */
 async function entrar(u){
@@ -854,10 +871,16 @@ $("#d-masivo").onsubmit = async e => {
   try { $("#l-mail").value = localStorage.getItem("lbplcm_cloud_mail") || ""; $("#l-rec").checked = localStorage.getItem("lbplcm-recordar") !== "0"; } catch(_){}
   if (!window.supabase) await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }).catch(() => {});
   if (!window.supabase) { formAcceso("login"); msg($("#l-msg"), "No hay conexión con el servidor. Revisa tu internet y recarga la página.", "err"); return; }
+  const vieneDeEnlace = /access_token=|[?&#]code=|type=(signup|magiclink|recovery|invite|email)/.test(location.hash + location.search);
   sb = window.supabase.createClient(CONF.url, CONF.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "lbplcm-auth", storage: LBPLCM_Sesion.storage } });
   sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT" && user) { LBPLCM_Sesion.detener(); user = perfil = null; formAcceso("login"); } });
   if (/cerrada=1/.test(location.search)) { vista("cerrada"); history.replaceState(null, "", location.pathname); return; }
   const { data } = await sb.auth.getSession();
+  if (vieneDeEnlace) {
+    history.replaceState(null, "", location.pathname);
+    if (data.session) { crearClaveTrasEnlace(data.session.user.email); return; }
+    formAcceso("login"); msg($("#l-msg"), "El enlace del correo venció o ya se usó. Pide un código nuevo en «Activa tu cuenta».", "err"); return;
+  }
   if (data.session && LBPLCM_Sesion.vencida()) { await sb.auth.signOut(); vista("cerrada"); return; }
   if (data.session) await entrar(data.session.user); else formAcceso("login");
 })();
