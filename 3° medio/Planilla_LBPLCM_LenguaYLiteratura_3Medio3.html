@@ -2837,6 +2837,10 @@ const css = `
 #lc-sello.inline{position:relative;top:auto;left:auto;flex-shrink:0;margin-right:4px}
 @media (max-width:640px){#lc-sello{width:46px;height:46px;top:8px;left:8px}#lc-sello.inline{top:auto;left:auto}#lc-sello img,header #lc-sello img{width:40px!important;height:40px!important}}
 @media print{#lc-sello{display:none!important}}
+#lc-bar #lc-min{width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:15px;line-height:1;flex-shrink:0}
+#lc-bar #lc-min:hover,#lc-bar #lc-min:focus-visible{background:rgba(255,255,255,.14);outline:none}
+#lc-bar.min{gap:8px;padding-right:8px}
+#lc-bar.min > :not(.st):not(#lc-min){display:none!important}
 @media print{#lc-bar,#lc-ov{display:none!important}}`;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -2875,6 +2879,11 @@ function pintar(estado, texto){
       <span class="who">${esc(user.email)} · ${ANIO}</span><button id="lc-home" title="Volver a la portada">Portada</button><button id="lc-out" title="Cerrar sesión">Salir</button>`
       : (configurado ? `<button id="lc-in">Iniciar sesión</button>` : ""));
   if (user) bar.insertBefore(chip, bar.querySelector(".who"));
+  { const min = (() => { try { return localStorage.getItem("lbplcm-barra-min") === "1"; } catch (e) { return false; } })();
+    const t = document.createElement("button"); t.id = "lc-min"; t.type = "button";
+    const pintar = m => { bar.classList.toggle("min", m); t.textContent = m ? "▸" : "◂"; t.title = m ? "Desplegar barra" : "Contraer barra"; t.setAttribute("aria-label", t.title); t.setAttribute("aria-expanded", String(!m)); };
+    t.onclick = () => { const m = !bar.classList.contains("min"); try { localStorage.setItem("lbplcm-barra-min", m ? "1" : "0"); } catch (e) {} pintar(m); };
+    bar.appendChild(t); pintar(min); }
   const s = document.getElementById("lc-curso"); if (s) s.onchange = () => cambiarCurso(s.value);
   const o = document.getElementById("lc-out"); if (o) o.onclick = () => salir(false);
   const i = document.getElementById("lc-in"); if (i) i.onclick = mostrarLogin;
