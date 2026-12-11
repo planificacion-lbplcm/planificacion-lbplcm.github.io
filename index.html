@@ -90,6 +90,7 @@ header.top{background:var(--noche);border-bottom:4px solid var(--dorado);color:#
 nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
 nav.tabs button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:8px 13px;font:700 13.5px Montserrat,system-ui,sans-serif;cursor:pointer}
 nav.tabs button[aria-current=page]{background:#fff;color:var(--noche);border-color:#fff}
+@media (max-width:1760px){header.top nav.tabs{order:10;flex-basis:100%;padding-top:4px}}
 .quien{display:flex;align-items:center;gap:10px;font-size:15px}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--dorado);color:var(--noche);font:800 14px Montserrat,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .rol{font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;border:1px solid var(--dorado);color:var(--dorado);text-transform:uppercase;letter-spacing:.06em}
@@ -174,6 +175,19 @@ main{max-width:1240px;margin:0 auto;padding:30px 24px 60px}
 .tabla.rep td.c{text-align:center}
 @media (max-width:640px){.fila-b{grid-template-columns:1fr 56px}.fila-b .b{grid-column:1 / -1;order:3}.fila-b .mt{display:none}}
 @media print{.no-print,nav.tabs,#chip-sesion,.salir{display:none!important}main{padding:0}#t-avance .panel{break-inside:avoid;border:1px solid #ccc}}
+.hg{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:720px}
+.hg th{background:var(--noche,#110833);color:#fff;font:700 12.5px Montserrat,system-ui,sans-serif;padding:8px;text-align:center;letter-spacing:.04em}
+.hg th:first-child{border-top-left-radius:10px}.hg th:last-child{border-top-right-radius:10px}
+.hg td{border-bottom:1px solid rgba(17,8,51,.08);padding:6px;text-align:center;vertical-align:middle;height:38px}
+.hg td.bl{font-weight:700;color:#696969;white-space:nowrap;text-align:left;font-size:12.5px}
+.hg td .cl{display:block;border-radius:8px;padding:5px 6px;font-weight:600;line-height:1.25}
+.hg td .cl small{display:block;font-weight:400;font-size:11.5px;color:#444}
+.hg td .cl.pl{background:rgba(3,87,221,.10);color:#0357DD}
+.hg td .cl.ot{background:rgba(17,8,51,.05);color:#444;font-weight:500}
+.chk-ok{color:#00B752;font-weight:700}.chk-no{color:#FF3500;font-weight:700}
+#h-tabla input[type=email]{width:100%;min-width:210px;padding:7px 9px;border:1.5px solid var(--linea2);border-radius:8px;font-size:13.5px}
+#h-tabla input.mal{border-color:#FF3500}
+@media print{#t-horarios .hola,#t-horarios .panel:not(:last-child),#h-ver-tipo,#h-ver,#h-imp{display:none!important}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--noche);color:#fff;padding:12px 18px;border-radius:12px;border-left:5px solid var(--verde);z-index:3000;font-size:15px;box-shadow:0 10px 30px rgba(17,8,51,.3)}
 .toast.err{border-left-color:var(--naranja)}
 
@@ -281,6 +295,7 @@ body{zoom:var(--z,1)}
       <button data-tab="planificar">Planificar</button>
       <button data-tab="mis">Mis planificaciones</button>
       <button data-tab="utp" class="solo-utp">Panel UTP</button>
+      <button data-tab="horarios" class="solo-utp">Horarios</button>
       <button data-tab="avance" class="solo-utp">Historial de avance</button>
       <button data-tab="docentes" class="solo-utp">Docentes</button>
     </nav>
@@ -305,6 +320,7 @@ body{zoom:var(--z,1)}
         <div class="panel"><p class="cap">Tus asignaciones <span id="asig-anio"></span></p><div class="lista" id="mis-asig"></div>
           <p style="margin-top:10px;font-size:14px;color:#696969">¿Falta una asignatura o módulo? Pídele a UTP que te lo habilite.</p></div>
       </div>
+      <div class="panel" id="mi-horario" style="margin-top:18px" hidden></div>
     </section>
 
     <!-- Mis planificaciones / descarga masiva -->
@@ -332,6 +348,42 @@ body{zoom:var(--z,1)}
     </section>
 
 
+
+    <!-- Horarios (UTP) -->
+    <section id="t-horarios" class="hidden">
+      <div class="hola"><div><h1>Horarios y carga docente</h1><p>Importa el archivo de horarios (.xlsx, una hoja por docente). La plataforma reconoce las asignaturas y módulos con planilla y asocia a cada docente sus cursos.</p></div></div>
+      <div class="panel" style="margin-bottom:18px">
+        <h2>1 · Importar archivo de horarios</h2>
+        <p class="nota" style="margin:6px 0 12px">En Google Drive: <b>Archivo → Descargar → Microsoft Excel (.xlsx)</b>. Luego elígelo aquí. No se guardan datos de estudiantes.</p>
+        <div class="herr" style="justify-content:flex-start;flex-wrap:wrap;gap:10px">
+          <input type="file" id="h-archivo" accept=".xlsx,.xls" aria-label="Archivo de horarios">
+          <span class="nota" id="h-estado"></span>
+        </div>
+      </div>
+      <div class="panel hidden" id="h-revision" style="margin-bottom:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2>2 · Revisa docentes, correos y asignaciones</h2>
+          <div class="herr">
+            <label class="nota" style="display:flex;align-items:center;gap:6px">Clave provisoria <input id="h-clave" value="LBPLCM2026" style="width:130px;padding:8px;border:1.5px solid var(--linea2);border-radius:9px"></label>
+            <button class="btn pri" id="h-aplicar">Crear cuentas y asociar</button>
+          </div>
+        </div>
+        <p class="nota" id="h-resumen"></p>
+        <div class="scroll"><table class="tabla rep" id="h-tabla"></table></div>
+        <p class="nota" style="margin-top:10px">Revisa cada correo antes de confirmar. Se crean cuentas solo para los correos que aún no existen; a quienes ya tienen cuenta no se les cambia la clave. Consejo de curso, talleres, electivos, religión, coordinación y PIE no se consideran.</p>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2>Horario semanal</h2>
+          <div class="herr">
+            <select id="h-ver-tipo" aria-label="Ver por"><option value="docente">Por docente</option><option value="curso">Por curso</option></select>
+            <select id="h-ver" aria-label="Docente o curso"></select>
+            <button class="btn sec no-print" id="h-imp">Imprimir</button>
+          </div>
+        </div>
+        <div class="scroll" id="h-grilla"><div class="vacio">Aún no hay horarios importados para este año.</div></div>
+      </div>
+    </section>
     <!-- Avance (tablero UTP) -->
     <section id="t-avance" class="hidden">
       <div class="hola"><div><h1>Historial de avance de las planificaciones</h1><p>Progreso por nivel, curso, asignatura y docente, con reportes mensual, por unidad y semestral.</p></div>
@@ -680,13 +732,14 @@ let tabActual = "planificar";
 function tab(t){
   tabActual = t;
   $$("nav.tabs button").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
-  ["planificar","mis","utp","avance","docentes"].forEach(x => $("#t-" + x).classList.toggle("hidden", x !== t));
+  ["planificar","mis","utp","horarios","avance","docentes"].forEach(x => $("#t-" + x).classList.toggle("hidden", x !== t));
   history.replaceState(null, "", "#tab=" + t);
-  if (t === "planificar") pintarPlanificar();
+  if (t === "planificar") { pintarPlanificar(); pintarMiHorario(); }
   if (t === "mis") cargarMis();
   if (t === "utp") cargarUTP();
   if (t === "docentes") cargarDocentes();
   if (t === "avance") cargarAvance();
+  if (t === "horarios") cargarHorarios();
 }
 $$("nav.tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 $("#ir-inicio").onclick = e => { e.preventDefault(); tab("planificar"); scrollTo({ top: 0, behavior: "smooth" }); };
@@ -888,7 +941,8 @@ function pintarUTP(){
     return `<section class="grupo scroll"><div class="gh"><span class="dot" style="background:${g.color}"></span><h2>${esc(g.titulo)}</h2><span style="font-weight:700;color:#696969;font-size:14px">${n} de ${t} asignad${g.c ? "os" : "as"}</span></div>
       <table class="mat"><thead><tr><th>${g.c ? "Módulo" : "Asignatura"}</th>${g.cursos.map(cu => `<th>${esc(cu.replace(" Medio",""))}</th>`).join("")}</tr></thead><tbody>
       ${filas.map(f => `<tr><td>${esc(f.nombre)}</td>${g.cursos.map(cu => { const c = f.c || g.c, a = buscarAsig(c.id, f.modulo, cu);
-          return `<td><select aria-label="Docente de ${esc(f.nombre)} en ${esc(cu)}" data-id="${esc(c.id)}" data-mod="${esc(f.modulo)}" data-curso="${esc(cu)}" class="${a?"":"libre"}">${opts.replace(`value="${esc(a ? a.docente_email : "")}"`, `value="${esc(a ? a.docente_email : "")}" selected`)}${a && !docentes.some(d => d.email === a.docente_email) ? `<option selected value="${esc(a.docente_email)}">${esc(a.docente_email)}</option>` : ""}</select></td>`; }).join("")}</tr>`).join("")}
+          const otros = todasAsig.filter(x => x.planilla === c.id && x.modulo === (f.modulo || "") && x.curso === cu).length - 1;
+          return `<td${otros > 0 ? ` title="También: ${esc(todasAsig.filter(x => x.planilla === c.id && x.modulo === (f.modulo || "") && x.curso === cu).slice(1).map(x => nombreDe(x.docente_email)).join(", "))}"` : ""}><select aria-label="Docente de ${esc(f.nombre)} en ${esc(cu)}" data-id="${esc(c.id)}" data-mod="${esc(f.modulo)}" data-curso="${esc(cu)}" class="${a?"":"libre"}">${opts.replace(`value="${esc(a ? a.docente_email : "")}"`, `value="${esc(a ? a.docente_email : "")}" selected`)}${a && !docentes.some(d => d.email === a.docente_email) ? `<option selected value="${esc(a.docente_email)}">${esc(a.docente_email)}</option>` : ""}</select>${otros > 0 ? `<span class="nota" style="display:block;font-size:11.5px">+${otros} docente${otros > 1 ? "s" : ""}</span>` : ""}</td>`; }).join("")}</tr>`).join("")}
       </tbody></table></section>`;
   }).join("") || `<div class="vacio">Sin resultados para «${esc(filtro)}».</div>`;
   $$("#u-grupos select").forEach(s => s.onchange = () => asignar(s));
@@ -900,8 +954,8 @@ async function asignar(s){
   const c = POR_ID[s.dataset.id], modulo = s.dataset.mod || "", curso = s.dataset.curso, email = s.value;
   s.classList.add("guardando"); s.disabled = true;
   let r;
-  if (!email) r = await sb.from("asignaciones").delete().eq("anio", anio).eq("planilla", c.id).eq("modulo", modulo).eq("curso", curso);
-  else r = await sb.from("asignaciones").upsert({ anio, planilla: c.id, asignatura: c.asignatura, modulo, nivel: curso.replace(/\s+[A-E]$/, ""), curso, docente_email: email }, { onConflict: "anio,planilla,modulo,curso" });
+  r = await sb.from("asignaciones").delete().eq("anio", anio).eq("planilla", c.id).eq("modulo", modulo).eq("curso", curso);
+  if (!r.error && email) r = await sb.from("asignaciones").insert({ anio, planilla: c.id, asignatura: c.asignatura, modulo, nivel: curso.replace(/\s+[A-E]$/, ""), curso, docente_email: email });
   s.disabled = false; s.classList.remove("guardando");
   if (r.error) { toast("No se guardó la asignación: " + r.error.message, true); return cargarUTP(); }
   todasAsig = todasAsig.filter(a => !(a.planilla === c.id && a.modulo === modulo && a.curso === curso));
@@ -921,6 +975,238 @@ function pintarSeguimiento(){
      : `<div class="vacio" style="margin:16px">Todavía nadie ha guardado planillas en ${anio}.</div>`}`;
 }
 
+
+
+/* ───────── Horarios: importar archivo y asociar docentes ───────── */
+const DIAS = [["LU","Lunes"],["MA","Martes"],["MI","Miércoles"],["JU","Jueves"],["VI","Viernes"]];
+const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+const ESPEC = { A: "MecanicaAutomotriz", B: "Turismo1", C: "Administracion_RRHH", D: "Gastronomia", E: "ConstruccionesMetalicas" };
+const MOD_KEYS = {
+  Administracion_RRHH: [["utiliz","M1"],["gestion comerc","M2"],["gestion","M2"],["proc","M3"],["atencion","M4"],["organiz","M5"],["oficina","M5"],["aplic","M6"],["informat","M6"],["legisl","MRH1"],["calculo","MRH2"],["remun","MRH2"],["bienestar","MRH3"],["dess","MRH3"],["desarrollo","MRH3"],["dotac","MRH4"],["empre","MRH5"]],
+  Turismo1: [["reserva","M1"],["atencion","M2"],["prev","M4"],["segur","M4"],["conduc","M7"],["elab","M8"],["prog","M8"],["empre","M10"]],
+  Gastronomia: [["hig","M1"],["elab alim","M2"],["recep","M3"],["almac","M3"],["planif","M4"],["buffet","M5"],["comedor","M6"],["serv","M6"],["chilena","MC1"],["innov","MC2"],["internac","MC2"],["bebida","MC3"],["menu","MC4"],["carta","MC4"],["empre","MC5"],["masa","MP1"]],
+  MecanicaAutomotriz: [["ajuste","M1"],["planos","M2"],["lectura","M2"],["resid","M3"],["mant. sist","M4"],["mant sist","M4"],["confort","M4"],["electr","M5"],["motor","M6"],["hidra","M7"],["transm","M8"],["fren","M8"],["direcc","M9"],["suspens","M9"],["empre","M. Común"]],
+  ConstruccionesMetalicas: [["planos","M1"],["lectura","M1"],["trazado","M2"],["herram","M3"],["mecaniz","M4"],["corte","M5"],["soldad","M5"],["armado","M6"],["montaje","M6"],["protec","M7"],["cubica","M8"],["empre","MC"]]
+};
+const IGNORAR = /(c\.? ?curso|consejo|orient|profe(sor)? jefe|complem|taller|t\.? ?integral|t\.? ?espec|electiv|religi|reciclaje|compet|coordin|^pie\b|apoyo|planif\.? ?(asig|depto|espec)|cra\b)/;
+function moduloTP(id, txt, nivel){
+  const c = POR_ID[id]; if (!c) return null;
+  let code = null;
+  if (id === "Turismo1" && /patrimon/.test(txt)) code = nivel === 3 ? "M3" : "M6";
+  else if (id === "Turismo1" && /ingl/.test(txt)) code = nivel === 3 ? "M5" : "M9";
+  else for (const [k, m] of MOD_KEYS[id] || []) if (txt.includes(k)) { code = m; break; }
+  if (!code) return null;
+  return c.modulos.find(m => m.split(" · ")[0] === code) || null;
+}
+/* Devuelve [{planilla, modulo}] para un texto de asignatura en un nivel y letra */
+function mapearAsig(texto, nivel, letra){
+  const t = norm(texto).replace(/\./g, ". ").replace(/\s+/g, " ");
+  if (!t || IGNORAR.test(t)) return [];
+  const fg = id => POR_ID[id] ? [{ planilla: id, modulo: "" }] : [];
+  if (nivel <= 2) {
+    const n = nivel + "Medio";
+    if (/histor/.test(t)) return fg("HistoriaGeografiaCsSociales_" + n);
+    if (/lengua/.test(t)) return fg("LenguaLiteratura_" + n);
+    if (/matem/.test(t)) return fg("Matematica_" + n);
+    if (/ingl/.test(t)) return fg("Ingles_" + n);
+    if (/ed\. ?fis|educ.*fis|dep(orte)?s? y salud|dep\. y sal/.test(t)) return fg("EducacionFisicaYSalud_" + n);
+    if (/arte/.test(t) && /tecn/.test(t)) return [...fg("ArtesVisuales_" + n), ...fg("Tecnologia_" + n)];
+    if (/arte/.test(t)) return fg("ArtesVisuales_" + n);
+    if (/tecnolog/.test(t)) return fg("Tecnologia_" + n);
+    if (/biolog|quim|fisica|ciencias nat/.test(t)) return fg("CienciasNaturales_" + n);
+    return [];
+  }
+  const tres = nivel === 3;
+  if (/ingl/.test(t) && /tecn/.test(t)) { const m = letra === "B" ? moduloTP("Turismo1", t, nivel) : null; return m ? [{ planilla: "Turismo1", modulo: m }] : []; }
+  if (/lengua/.test(t)) return fg(tres ? "LenguaYLiteratura_3Medio3" : "LenguaLiteratura_4Medio");
+  if (/matem/.test(t)) return fg(tres ? "Matematica_3Medio3" : "Matematica_4Medio");
+  if (/ingl/.test(t)) return fg(tres ? "Ingles_3Medio3" : "Ingles_4Medio");
+  if (/filosof/.test(t)) return fg(tres ? "Filosofia_3Medio" : "Filosofia_4Medio");
+  if (/ciudadan/.test(t) && /cs\.?|cienc/.test(t)) return fg(tres ? "CienciasCiudadania_3Medio3" : "CienciasCiudadania_4Medio");
+  if (/ciud/.test(t)) return fg(tres ? "EducacionCiudadana_3Medio3" : "EducacionCiudadana_4Medio");
+  if (/cond\. ?fis|cond fis|ent(r)?\. ?cond|ent(r)? cond|ed\. ?fis|educ.*fis/.test(t)) return fg(tres ? "EducacionFisicaSalud_3Medio3" : "EducacionFisicaSalud1_4Medio");
+  const id = ESPEC[letra]; if (!id) return [];
+  const m = moduloTP(id, t, nivel); return m ? [{ planilla: id, modulo: m }] : [];
+}
+/* "3°C" · "4°B,D,E" · "1°A" → [{nivel, letra}] */
+function cursosDe(txt){
+  const m = String(txt).replace(/º/g, "°").match(/^\s*([1-4])\s*°\s*([A-E](?:\s*[,y\-]\s*[A-E])*)\b/i);
+  if (!m) return [];
+  return m[2].toUpperCase().split(/[^A-E]+/).filter(Boolean).map(l => ({ nivel: +m[1], letra: l }));
+}
+function leerHoja(nombre, filas){
+  const R = filas.map(r => r.map(x => String(x == null ? "" : x).replace(/\s+/g, " ").trim()));
+  let doc = "";
+  for (const r of R) for (const c of r) { const m = c.match(/DOCENTE\s*:\s*(.*)$/i); if (m && !doc) doc = m[1].trim(); }
+  doc = doc.replace(/\s+\d{1,2}[:.]\d{2}.*$/, "").trim() || nombre.trim();
+  const hi = R.findIndex(r => r.some(c => /^LUNES$/i.test(c)));
+  const cols = {};
+  if (hi >= 0) R[hi].forEach((c, j) => { const k = norm(c).slice(0, 2).toUpperCase(); if (/^(lunes|martes|miercoles|jueves|viernes)$/.test(norm(c))) cols[k] = j; });
+  const bloques = [];
+  if (hi >= 0) for (let i = hi + 1; i < R.length; i++) {
+    const r = R[i]; if (r.some(c => /Cursos y asignatura/i.test(c))) break;
+    const b = r.find(c => /^\d+\s*[º°]$/.test(c)); if (!b) continue;
+    const hora = (r.find(c => /\d{1,2}[:.]\d{2}/.test(c)) || "").replace(/\s+/g, "");
+    const d = {}; for (const [k, j] of Object.entries(cols)) if (r[j]) d[k] = r[j];
+    bloques.push({ b: b.replace(/\s/g, "").replace("°", "º"), h: hora, d });
+  }
+  const ci = R.findIndex(r => r.some(c => /Cursos y asignatura/i.test(c)));
+  const carga = [];
+  if (ci >= 0) for (let i = ci + 1; i < R.length; i++) {
+    const r = R[i].filter(c => c); if (!r.length) continue;
+    if (/^total/i.test(r[0])) break;
+    if (/^[1-4]\s*[°º]/.test(r[0])) carga.push({ curso: r[0], asig: r[1] || "", horas: parseFloat(String(r[2] || "").replace(",", ".")) || null });
+  }
+  return { hoja: nombre, doc, bloques, carga };
+}
+function sugerirCorreo(nombre){
+  const t = norm(nombre).replace(/[^a-z ]/g, "").split(" ").filter(w => w && !["de","del","la","las","los","y"].includes(w));
+  if (!t.length) return "";
+  return (t.length === 1 ? t[0] : t[0] + "." + t[t.length - 1]) + DOMINIO;
+}
+const tituloNombre = n => n.toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+let hImport = null, hPerfiles = [];
+async function cargarXLSX(){
+  if (window.XLSX) return;
+  await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+}
+function construirPersonas(hojas){
+  /* Una persona por nombre de docente. Si una persona tiene varias hojas con el mismo nombre
+     (original, «actualizado», «con reemplazo»), vale la última del libro. Las hojas con dos
+     nombres («A/B») se asocian a ambos (titular y reemplazo). */
+  const personas = new Map();
+  const clave = n => norm(n).replace(/[^a-z ]/g, "").trim();
+  hojas.forEach((h, orden) => {
+    const nombres = h.doc.split("/").map(x => x.trim()).filter(Boolean);
+    nombres.forEach(n => {
+      let k = clave(n); if (!k) return;
+      if (!k.includes(" ")) { const c = [...personas.keys()].filter(x => x.split(" ")[0] === k); if (c.length === 1) k = c[0]; }
+      if (!personas.has(k)) personas.set(k, { clave: k, nombre: tituloNombre(n), porDoc: new Map() });
+      const p = personas.get(k); if (n.includes(" ") && p.nombre.split(" ").length < 2) p.nombre = tituloNombre(n);
+      p.porDoc.set(norm(h.doc), { h, orden });
+    });
+  });
+  // Unir nombres de una sola palabra con su nombre completo (p. ej. «Cristobal» y «Cristobal Bataller»)
+  for (const [k, p] of [...personas]) if (!k.includes(" ")) {
+    const c = [...personas.keys()].filter(x => x !== k && x.split(" ")[0] === k);
+    if (c.length === 1) { const dest = personas.get(c[0]); p.porDoc.forEach((v, d) => dest.porDoc.set(d, v)); personas.delete(k); }
+  }
+  return [...personas.values()].map(p => {
+    const hs = [...p.porDoc.values()].sort((a, b) => a.orden - b.orden).map(x => x.h);
+    const slots = new Map(), otras = [];
+    hs.forEach(h => h.carga.forEach(c => {
+      const cs = cursosDe(c.curso);
+      let usada = false;
+      cs.forEach(({ nivel, letra }) => mapearAsig(c.asig, nivel, letra).forEach(m => {
+        const curso = nivel + "° Medio " + letra, k = m.planilla + "|" + m.modulo + "|" + curso;
+        slots.set(k, { planilla: m.planilla, modulo: m.modulo, curso, horas: c.horas, texto: c.asig }); usada = true;
+      }));
+      if (!usada) otras.push(c.curso + " " + c.asig);
+    }));
+    const existente = hPerfiles.find(x => clave(x.nombre || "") === p.clave);
+    const propias = hs.filter(h => !h.doc.includes("/"));
+    return { nombre: p.nombre, hojas: hs.map(h => h.hoja), hojaHorario: (propias.length ? propias : hs)[(propias.length ? propias : hs).length - 1], slots: [...slots.values()], otras, email: existente ? existente.email : sugerirCorreo(p.nombre), existe: !!existente };
+  }).sort((a, b) => a.nombre.localeCompare(b.nombre));
+}
+$("#h-archivo").onchange = async () => {
+  const f = $("#h-archivo").files[0]; if (!f) return;
+  $("#h-estado").textContent = "Leyendo «" + f.name + "»…";
+  try {
+    await cargarXLSX();
+    const wb = XLSX.read(await f.arrayBuffer(), { type: "array" });
+    const hojas = wb.SheetNames.map(n => leerHoja(n, XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: false, defval: "" }))).filter(h => h.bloques.length || h.carga.length);
+    if (!hojas.length) { $("#h-estado").textContent = "No encontré horarios en el archivo. Revisa que cada hoja tenga «DOCENTE :» y la fila LUNES…VIERNES."; return; }
+    const d = await sb.from("perfiles").select("email,nombre,rol"); hPerfiles = d.data || [];
+    hImport = { archivo: f.name, hojas, personas: construirPersonas(hojas) };
+    $("#h-estado").textContent = "«" + f.name + "»: " + hojas.length + " hojas leídas.";
+    pintarRevision();
+  } catch (e) { console.error(e); $("#h-estado").textContent = "No se pudo leer el archivo: " + (e.message || e); }
+};
+function pintarRevision(){
+  const P = hImport.personas, nAsig = P.reduce((a, p) => a + p.slots.length, 0);
+  $("#h-revision").classList.remove("hidden");
+  $("#h-resumen").textContent = P.length + " docentes · " + nAsig + " asignaciones reconocidas · " + P.filter(p => !p.existe).length + " cuentas nuevas por crear · año " + anio + ".";
+  $("#h-tabla").innerHTML = `<thead><tr><th>Docente</th><th>Correo @slepm.cl</th><th>Cuenta</th><th>Asignaturas y módulos que se asocian</th><th>Hojas</th></tr></thead><tbody>${P.map((p, i) => `<tr>
+    <td><b>${esc(p.nombre)}</b></td>
+    <td><input type="email" data-i="${i}" value="${esc(p.email)}" aria-label="Correo de ${esc(p.nombre)}"></td>
+    <td>${p.existe ? '<span class="chk-ok">Existe</span>' : '<span class="nota">Nueva</span>'}</td>
+    <td>${p.slots.length ? p.slots.map(s => `<span class="ch"><i style="background:${s.modulo ? "#3827C8" : "#0357DD"}"></i>${esc((s.modulo ? s.modulo.split(" · ")[0] + " " + etiqueta(POR_ID[s.planilla]) : etiqueta(POR_ID[s.planilla])) + " · " + s.curso.replace(" Medio", ""))}</span>`).join("") : '<span class="nota">Sin asignaturas con planilla</span>'}</td>
+    <td class="nota">${esc(p.hojas.join(" · "))}</td></tr>`).join("")}</tbody>`;
+  $$("#h-tabla input[type=email]").forEach(inp => inp.oninput = () => { const p = P[+inp.dataset.i]; p.email = inp.value.trim().toLowerCase(); const e = hPerfiles.find(x => x.email === p.email); p.existe = !!e; inp.classList.toggle("mal", !/^[a-z0-9._%+-]+@slepm\.cl$/.test(p.email)); });
+}
+$("#h-aplicar").onclick = async () => {
+  if (!hImport) return;
+  const P = hImport.personas.filter(p => p.slots.length || p.hojaHorario);
+  const malos = P.filter(p => !/^[a-z0-9._%+-]+@slepm\.cl$/.test(p.email));
+  if (malos.length) return toast("Revisa los correos de: " + malos.map(p => p.nombre).join(", "), true);
+  const dup = P.map(p => p.email).filter((e, i, a) => a.indexOf(e) !== i);
+  if (dup.length) return toast("Hay correos repetidos: " + [...new Set(dup)].join(", "), true);
+  const clave = $("#h-clave").value.trim(); if (clave.length < 8) return toast("La clave provisoria debe tener al menos 8 caracteres.", true);
+  const nuevas = P.filter(p => !hPerfiles.some(x => x.email === p.email));
+  if (!confirm("Se crearán " + nuevas.length + " cuentas nuevas con la clave «" + clave + "» y se asociarán " + P.reduce((a, p) => a + p.slots.length, 0) + " asignaturas/módulos para " + anio + ". ¿Continuar?")) return;
+  const b = $("#h-aplicar"); b.disabled = true; b.textContent = "Procesando…";
+  try {
+    if (nuevas.length) {
+      const r = await cuentas("crear", nuevas.map(p => ({ email: p.email, nombre: p.nombre, rol: "docente", clave })));
+      if (!r) throw new Error("no se pudieron crear las cuentas");
+      const mal = r.filter(x => !x.ok); if (mal.length) toast("Cuentas con problema: " + mal.map(x => x.email + " (" + x.error + ")").join("; "), true);
+    }
+    const filas = [];
+    P.forEach(p => p.slots.forEach(s => { const c = POR_ID[s.planilla]; filas.push({ anio, planilla: s.planilla, asignatura: c.asignatura, modulo: s.modulo, nivel: s.curso.replace(/\s+[A-E]$/, ""), curso: s.curso, docente_email: p.email, origen: "horario", horas_semana: s.horas }); }));
+    for (let i = 0; i < filas.length; i += 200) { const r = await sb.from("asignaciones").upsert(filas.slice(i, i + 200), { onConflict: "anio,planilla,modulo,curso,docente_email" }); if (r.error) throw r.error; }
+    const hs = P.filter(p => p.hojaHorario).map(p => ({ anio, hoja: p.hojaHorario.hoja, docente_nombre: p.nombre, docente_email: p.email, bloques: p.hojaHorario.bloques, carga: p.hojaHorario.carga, updated_at: new Date().toISOString() }));
+    const vistos = new Set(); const hsU = hs.filter(h => !vistos.has(h.hoja) && vistos.add(h.hoja));
+    const r2 = await sb.from("horarios").upsert(hsU, { onConflict: "anio,hoja" }); if (r2.error) throw r2.error;
+    toast("Listo: " + filas.length + " asignaciones y " + hsU.length + " horarios guardados.");
+    hImport = null; $("#h-revision").classList.add("hidden"); $("#h-archivo").value = ""; $("#h-estado").textContent = "";
+    cargarHorarios();
+  } catch (e) { console.error(e); toast("No se completó: " + (e.message || e), true); }
+  b.disabled = false; b.textContent = "Crear cuentas y asociar";
+};
+let hDatos = [];
+async function cargarHorarios(){
+  const r = await sb.from("horarios").select("hoja,docente_nombre,docente_email,bloques,carga").eq("anio", anio).order("docente_nombre");
+  hDatos = r.data || [];
+  pintarSelectorHorario();
+}
+function pintarSelectorHorario(){
+  const tipo = $("#h-ver-tipo").value, v = $("#h-ver").value;
+  if (tipo === "docente") $("#h-ver").innerHTML = hDatos.map((h, i) => `<option value="${i}">${esc(h.docente_nombre)}</option>`).join("");
+  else { const cs = []; [1,2,3,4].forEach(n => LETRAS.forEach(l => cs.push(n + "°" + l))); $("#h-ver").innerHTML = cs.map(c => `<option>${c}</option>`).join(""); }
+  if (v && [...$("#h-ver").options].some(o => o.value === v)) $("#h-ver").value = v;
+  pintarGrilla();
+}
+const esCursoEn = (txt, cu) => new RegExp("(^|[^0-9])" + cu[0] + "\\s*[°º]\\s*" + cu.slice(-1) + "(?![A-Za-z])").test(txt);
+function celdaHTML(txt, quien){
+  const conCurso = /[1-4]\s*[°º]\s*[A-E]/.test(txt);
+  return `<span class="cl ${conCurso ? "pl" : "ot"}">${esc(txt)}${quien ? `<small>${esc(quien)}</small>` : ""}</span>`;
+}
+function grillaHTML(filasBloque){
+  return `<table class="hg"><thead><tr><th>Bloque</th>${DIAS.map(d => `<th>${d[1]}</th>`).join("")}</tr></thead><tbody>${filasBloque.map(f => `<tr><td class="bl">${esc(f.b)} · ${esc(f.h)}</td>${DIAS.map(([k]) => `<td>${(f.d[k] || []).join("")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function pintarGrilla(){
+  const tipo = $("#h-ver-tipo").value, v = $("#h-ver").value;
+  if (!hDatos.length) { $("#h-grilla").innerHTML = `<div class="vacio">Aún no hay horarios importados para ${anio}.</div>`; return; }
+  if (tipo === "docente") {
+    const h = hDatos[+v || 0]; if (!h) return;
+    $("#h-grilla").innerHTML = `<p class="cap" style="margin:0 0 8px;padding-left:4px">${esc(h.docente_nombre)} · ${anio}</p>` + grillaHTML(h.bloques.map(f => ({ b: f.b, h: f.h, d: Object.fromEntries(DIAS.map(([k]) => [k, f.d[k] ? [celdaHTML(f.d[k])] : []])) })));
+  } else {
+    const base = (hDatos.find(h => h.bloques.length >= 10) || hDatos[0]).bloques.map(f => ({ b: f.b, h: f.h, d: {} }));
+    hDatos.forEach(h => h.bloques.forEach((f, i) => DIAS.forEach(([k]) => { const t = f.d[k]; if (t && esCursoEn(t, v) && base[i]) { const resto = t.replace(new RegExp("\\s*" + v[0] + "\\s*[°º]\\s*" + v.slice(-1)), "").trim(); const ca = (h.carga || []).filter(c => esCursoEn(c.curso, v)).map(c => c.asig).filter(x => !IGNORAR.test(norm(x))); (base[i].d[k] = base[i].d[k] || []).push(celdaHTML(resto || (ca.length === 1 ? ca[0] : ca.length ? ca.join(" / ") : "Clase"), h.docente_nombre)); } })));
+    $("#h-grilla").innerHTML = `<p class="cap" style="margin:0 0 8px;padding-left:4px">Curso ${esc(v)} · ${anio}</p>` + grillaHTML(base);
+  }
+}
+$("#h-ver-tipo").onchange = () => { $("#h-ver").value = ""; pintarSelectorHorario(); };
+$("#h-ver").onchange = pintarGrilla;
+$("#h-imp").onclick = () => window.print();
+async function pintarMiHorario(){
+  const el = $("#mi-horario"); if (!el || !user) return;
+  const r = await sb.from("horarios").select("docente_nombre,bloques").eq("anio", anio).eq("docente_email", user.email.toLowerCase()).limit(1);
+  const h = r.data && r.data[0];
+  if (!h) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<details><summary class="cap" style="cursor:pointer;margin:0">Tu horario semanal ${anio}</summary><div class="scroll" style="margin-top:10px">${grillaHTML(h.bloques.map(f => ({ b: f.b, h: f.h, d: Object.fromEntries(DIAS.map(([k]) => [k, f.d[k] ? [celdaHTML(f.d[k])] : []])) })))}</div></details>`;
+}
 
 /* ───────── Avance (tablero UTP) ───────── */
 const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];

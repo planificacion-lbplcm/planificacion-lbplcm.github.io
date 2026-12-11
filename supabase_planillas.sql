@@ -139,3 +139,20 @@ insert into public.perfiles (email, nombre, rol) values
  ('direccion.lbplcm@slepm.cl','Dirección LBPLCM','admin'),
  ('utp.lbplcm@slepm.cl','UTP LBPLCM','admin')
 on conflict (email) do update set rol = 'admin';
+
+-- ═══ Horarios y co-docencia (dic 2026) ═══
+alter table public.asignaciones drop constraint if exists asignaciones_anio_planilla_modulo_curso_key;
+alter table public.asignaciones add constraint asignaciones_slot_docente_key unique (anio, planilla, modulo, curso, docente_email);
+alter table public.asignaciones add column if not exists origen text not null default 'manual';
+alter table public.asignaciones add column if not exists horas_semana numeric;
+create table if not exists public.horarios (
+  id uuid primary key default gen_random_uuid(), anio integer not null, hoja text not null,
+  docente_nombre text not null, docente_email text references public.perfiles(email) on update cascade on delete set null,
+  bloques jsonb not null default '[]'::jsonb, carga jsonb not null default '[]'::jsonb,
+  importado_por text not null default (lower(auth.jwt() ->> 'email')), updated_at timestamptz not null default now(),
+  unique (anio, hoja));
+alter table public.horarios enable row level security;
+create policy "ver horario propio o utp" on public.horarios for select to authenticated using (docente_email = (select lower(auth.jwt() ->> 'email')) or (select privado.es_utp()));
+create policy "utp crea horarios" on public.horarios for insert to authenticated with check ((select privado.es_utp()));
+create policy "utp edita horarios" on public.horarios for update to authenticated using ((select privado.es_utp())) with check ((select privado.es_utp()));
+create policy "utp borra horarios" on public.horarios for delete to authenticated using ((select privado.es_utp()));
