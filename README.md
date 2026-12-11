@@ -12,5 +12,5 @@ Las planillas no deben contener datos de estudiantes.
 
 ## Licencia
 
-© 2026 Liceo Bicentenario Politécnico Luis Cruz Martínez (LBPLCM) · Puerto Natales · JCROVETTO.
-Licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Ver [LICENSE.md](LICENSE.md).
+© 2026 Liceo Bicentenario Politécnico Luis Cruz Martínez (LBPLCM) · Puerto Natales · JCrovetto.
+Licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Ver [LICENSE.md](LICENSE.md).
