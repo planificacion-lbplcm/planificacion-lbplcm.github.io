@@ -12,7 +12,7 @@ Resumen: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
 ## Usted es libre de
 
 - **Compartir**: copiar y redistribuir el material en cualquier medio o formato.
-- **Adaptar**: remezclar, transformar y construir a partir del material .
+- **Adaptar**: remezclar, transformar y construir a partir del material.
 
 ## Bajo los siguientes términos
 
