@@ -2800,8 +2800,30 @@ const css = `
 #lc-ov .letras button{width:46px;height:46px;border-radius:9px;border:1.5px solid rgba(17,8,51,.25);background:#fff;font:800 15px Montserrat,system-ui,sans-serif;cursor:pointer;color:#110833}
 #lc-ov .letras button:hover{border-color:#0357DD;background:rgba(3,87,221,.08)}
 #lc-ov .letras button:disabled{border-style:dashed;color:#696969;background:rgba(17,8,51,.04);cursor:not-allowed}
+#lc-sello{position:fixed;top:12px;left:12px;z-index:1250;width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(17,8,51,.28);border:2px solid #FFB001;cursor:pointer;padding:0;transition:transform .15s}
+#lc-sello:hover,#lc-sello:focus-visible{transform:scale(1.07);outline:none;box-shadow:0 0 0 4px rgba(3,87,221,.35),0 4px 14px rgba(17,8,51,.28)}
+#lc-sello img{width:54px;height:54px;object-fit:contain;display:block!important}
+#lc-sello.inline{position:relative;top:auto;left:auto;flex-shrink:0;margin-right:4px}
+@media (max-width:640px){#lc-sello{width:52px;height:52px;top:8px;left:8px}#lc-sello.inline{top:auto;left:auto}#lc-sello img{width:44px;height:44px}}
+@media print{#lc-sello{display:none!important}}
 @media print{#lc-bar,#lc-ov{display:none!important}}`;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+/* Sello del liceo: vuelve a la portada */
+(function ponerSello(intento){
+  if (document.getElementById("lc-sello")) return;
+  const el = [...document.querySelectorAll("img#logo-top,img.brand-logo,.brand-logo img,img#logo-foot,.print-header-logo img")].find(i => i.src && i.getAttribute("src"));
+  const src = el && el.src;
+  if (!src) { if ((intento || 0) < 40) setTimeout(() => ponerSello((intento || 0) + 1), 250); return; }
+  const b = document.createElement("button"); b.id = "lc-sello"; b.type = "button";
+  b.title = "Volver al panel de inicio"; b.setAttribute("aria-label", "Logo del liceo: volver al panel de inicio");
+  b.innerHTML = '<img alt="Liceo Bicentenario Politécnico Luis Cruz Martínez">'; b.querySelector("img").src = src;
+  b.onclick = async () => { try { if (typeof guardar === "function") await guardar(true); } catch (e) {} location.href = portal("#tab=planificar"); };
+  const top = document.querySelector("header #logo-top, header .brand-logo");
+  const ancla = top && (top.closest(".brand-logo") || top);
+  if (ancla && ancla.parentNode && ancla.closest("header")) { b.classList.add("inline"); ancla.parentNode.insertBefore(b, ancla); }
+  else (document.body || document.documentElement).appendChild(b);
+})(0);
 const bar = document.createElement("div"); bar.id = "lc-bar"; bar.setAttribute("role","status"); bar.setAttribute("aria-live","polite");
 document.body.appendChild(bar);
 const chip = document.createElement("span"); chip.title = "La sesión se cierra tras 30 minutos sin actividad";
