@@ -421,6 +421,7 @@ body{zoom:var(--z,1)}
     <!-- Docentes -->
     <section id="t-docentes" class="hidden">
       <div class="hola"><div><h1>Docentes y roles</h1><p>Agrega a los docentes con su correo @slepm.cl y una clave provisoria. Al primer ingreso, cada docente crea su propia contraseña.</p></div></div>
+      <div class="panel hidden" id="d-pend" style="margin-bottom:18px;border:2px solid #FFB001"></div>
       <div class="dos" style="margin-bottom:18px">
         <form class="panel" id="d-form">
           <h2>Agregar docente</h2>
@@ -1353,8 +1354,34 @@ $("#a-csv").onclick = () => {
   a.download = "Reporte_" + $("#a-rep-tipo").value + "_" + anio + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 };
 
+
+/* Docentes registrados (por ejemplo, desde el horario) que aún no tienen cuenta para ingresar */
+async function pintarPendientes(){
+  const el = $("#d-pend"); if (!el) return;
+  const r = await sb.rpc("perfiles_sin_cuenta");
+  const lista = (r.data || []).filter(p => /@slepm\.cl$/.test(p.email) && !/\.lbplcm@/.test(p.email));
+  if (r.error || !lista.length) { el.classList.add("hidden"); return; }
+  el.classList.remove("hidden");
+  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><h2 style="margin:0">${lista.length} docente${lista.length > 1 ? "s" : ""} sin cuenta activa</h2>
+    <p class="nota" style="margin:6px 0 0">Ya tienen sus asignaturas y horario asociados. Al activar, cada uno podrá ingresar con su correo y la clave provisoria, y luego creará la suya.</p></div>
+    <div class="herr"><label class="nota" style="display:flex;align-items:center;gap:6px">Clave provisoria <input id="d-pend-clave" value="LBPLCM2026" style="width:130px;padding:8px;border:1.5px solid var(--linea2);border-radius:9px"></label>
+    <button class="btn pri" id="d-pend-btn">Activar cuentas</button></div></div>
+    <details style="margin-top:10px"><summary class="nota" style="cursor:pointer">Ver lista</summary><p class="nota" style="margin-top:6px">${lista.map(p => esc((p.nombre || "") + " · " + p.email)).join("<br>")}</p></details>`;
+  $("#d-pend-btn").onclick = async () => {
+    const clave = $("#d-pend-clave").value.trim(); if (clave.length < 8) return toast("La clave provisoria debe tener al menos 8 caracteres.", true);
+    if (!confirm("Se activarán " + lista.length + " cuentas con la clave «" + clave + "». ¿Continuar?")) return;
+    const b = $("#d-pend-btn"); b.disabled = true; b.textContent = "Activando…";
+    const res = await cuentas("crear", lista.map(p => ({ email: p.email, nombre: p.nombre, rol: "docente", clave })));
+    b.disabled = false; b.textContent = "Activar cuentas";
+    if (res) { const mal = res.filter(x => !x.ok); toast(mal.length ? "Activadas " + (res.length - mal.length) + "; con problema: " + mal.map(x => x.email).join(", ") : "Listo: " + res.length + " cuentas activadas.", !!mal.length); }
+    cargarDocentes();
+  };
+}
+
 /* ───────── Docentes ───────── */
 async function cargarDocentes(){
+  pintarPendientes();
   const [d, a] = await Promise.all([sb.from("perfiles").select("*").order("rol").order("nombre"), sb.from("asignaciones").select("docente_email").eq("anio", anio)]);
   if (d.error) { toast("No se pudo cargar la lista de docentes.", true); return; }
   docentes = d.data || [];
