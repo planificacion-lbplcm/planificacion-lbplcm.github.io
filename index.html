@@ -490,7 +490,7 @@ $("#f-login").onsubmit = async e => {
   $("#l-btn").disabled = true; msg(m, "Ingresando…");
   const { data, error } = await sb.auth.signInWithPassword({ email, password });
   $("#l-btn").disabled = false;
-  if (error) return msg(m, /invalid/i.test(error.message) ? "Correo o contraseña incorrectos. Si es tu primera vez, activa tu cuenta más abajo." : "No se pudo ingresar: " + error.message, "err");
+  if (error) return msg(m, /invalid/i.test(error.message) ? "Correo o contraseña incorrectos. Si es tu primera vez, usa la clave provisoria de UTP; si la olvidaste, pídele a UTP que la restablezca." : "No se pudo ingresar: " + error.message, "err");
   try { localStorage.setItem("lbplcm_cloud_mail", email); } catch(_){}
   $("#l-pass").value = ""; msg(m, "");
   await entrar(data.user);
