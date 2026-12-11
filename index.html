@@ -1045,6 +1045,7 @@ function leerHoja(nombre, filas){
   let doc = "";
   for (const r of R) for (const c of r) { const m = c.match(/DOCENTE\s*:\s*(.*)$/i); if (m && !doc) doc = m[1].trim(); }
   doc = doc.replace(/\s+\d{1,2}[:.]\d{2}.*$/, "").trim() || nombre.trim();
+  if (NOMBRE_POR_HOJA[norm(nombre)]) doc = NOMBRE_POR_HOJA[norm(nombre)];
   const hi = R.findIndex(r => r.some(c => /^LUNES$/i.test(c)));
   const cols = {};
   if (hi >= 0) R[hi].forEach((c, j) => { const k = norm(c).slice(0, 2).toUpperCase(); if (/^(lunes|martes|miercoles|jueves|viernes)$/.test(norm(c))) cols[k] = j; });
@@ -1065,7 +1066,11 @@ function leerHoja(nombre, filas){
   }
   return { hoja: nombre, doc, bloques, carga };
 }
+/* Correos y nombres confirmados por UTP (cuando el archivo no coincide con el formato nombre.apellido) */
+const CORREOS_CONFIRMADOS = { "jose miguel colivoro": "jose.colivoro@slepm.cl", "maria jose gonzalez": "mariajose.gonzalez@slepm.cl", "paulina gonzalez": "paulina.gonzalez@slepm.cl", "cesar maldonado": "cesar.maldonado@slepm.cl" };
+const NOMBRE_POR_HOJA = { "maria jose": "MARÍA JOSÉ GONZÁLEZ" };
 function sugerirCorreo(nombre){
+  { const k = norm(nombre).replace(/[^a-z ]/g, "").trim(); if (CORREOS_CONFIRMADOS[k]) return CORREOS_CONFIRMADOS[k]; }
   const t = norm(nombre).replace(/[^a-z ]/g, "").split(" ").filter(w => w && !["de","del","la","las","los","y"].includes(w));
   if (!t.length) return "";
   return (t.length === 1 ? t[0] : t[0] + "." + t[t.length - 1]) + DOMINIO;
