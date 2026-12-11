@@ -184,11 +184,11 @@ main{max-width:1240px;margin:0 auto;padding:30px 24px 60px}
       <input class="inp" id="l-mail" type="email" autocomplete="username" placeholder="nombre.apellido@slepm.cl" required>
       <label class="eti" for="l-pass">Contraseña</label>
       <div class="passw"><input id="l-pass" type="password" autocomplete="current-password" required><button type="button" class="ver" aria-label="Mostrar contraseña" data-for="l-pass"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#696969" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-      <div class="fila"><label><input type="checkbox" id="l-rec" checked>Recordarme en este equipo</label><button type="button" class="linkbtn" data-ir="recuperar">¿Olvidaste tu contraseña?</button></div>
+      <div class="fila"><label><input type="checkbox" id="l-rec" checked>Recordarme en este equipo</label><button type="button" class="linkbtn" id="l-olvido">¿Olvidaste tu contraseña?</button></div>
       <button class="btn pri full" id="l-btn" type="submit">Ingresar</button>
       <div class="msg hidden" id="l-msg" role="alert"></div>
       <div class="msg warn" style="display:flex;gap:10px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#110833" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Por seguridad, tu sesión se cierra tras 30 minutos sin actividad. Antes te avisaremos.</span></div>
-      <p class="alt"><b class="mont">¿Primera vez?</b> <button type="button" class="linkbtn" data-ir="activar">Activa tu cuenta</button> y crea tu contraseña con tu correo institucional.</p>
+      <p class="alt"><b class="mont">¿Primera vez?</b> Ingresa con tu correo institucional y la clave provisoria que te entregó UTP. Al entrar, crearás tu propia contraseña.</p>
     </form>
 
     <!-- Activar / recuperar -->
@@ -289,25 +289,26 @@ main{max-width:1240px;margin:0 auto;padding:30px 24px 60px}
 
     <!-- Docentes -->
     <section id="t-docentes" class="hidden">
-      <div class="hola"><div><h1>Docentes y roles</h1><p>Agrega a los docentes con su correo @slepm.cl. Después actívan su cuenta desde «¿Primera vez?».</p></div></div>
+      <div class="hola"><div><h1>Docentes y roles</h1><p>Agrega a los docentes con su correo @slepm.cl y una clave provisoria. Al primer ingreso, cada docente crea su propia contraseña.</p></div></div>
       <div class="dos" style="margin-bottom:18px">
         <form class="panel" id="d-form">
           <h2>Agregar docente</h2>
-          <div style="display:grid;grid-template-columns:1.3fr 1fr 150px;gap:10px;align-items:end">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end">
             <div><label class="eti" for="d-mail">Correo</label><input class="inp" id="d-mail" type="email" placeholder="nombre.apellido@slepm.cl" required></div>
             <div><label class="eti" for="d-nom">Nombre</label><input class="inp" id="d-nom" placeholder="Nombre Apellido" required></div>
             <div><label class="eti" for="d-rol">Rol</label><select class="inp" id="d-rol"><option value="docente">Docente</option><option value="utp" class="solo-admin">UTP</option><option value="admin" class="solo-admin">Administrador</option></select></div>
+            <div><label class="eti" for="d-clave">Clave provisoria</label><input class="inp" id="d-clave" value="LBPLCM2026" autocomplete="off" required></div>
           </div>
           <button class="btn pri" style="margin-top:14px" type="submit">Agregar</button>
         </form>
         <form class="panel" id="d-masivo">
           <h2>Agregar varios</h2>
-          <label class="eti" for="d-lista">Un docente por línea: correo, nombre</label>
+          <label class="eti" for="d-lista">Un docente por línea: correo, nombre (todos con la clave provisoria de la izquierda)</label>
           <textarea class="inp" id="d-lista" rows="4" placeholder="ana.diaz@slepm.cl, Ana Díaz&#10;pedro.ruiz@slepm.cl, Pedro Ruiz"></textarea>
           <button class="btn sec" style="margin-top:12px" type="submit">Agregar lista</button>
         </form>
       </div>
-      <div class="scroll"><table class="tabla"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Asignaciones</th><th></th></tr></thead><tbody id="d-filas"></tbody></table></div>
+      <div class="scroll"><table class="tabla"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Asignaciones</th><th>Clave</th><th></th></tr></thead><tbody id="d-filas"></tbody></table></div>
     </section>
   </main>
 </div>
@@ -437,6 +438,7 @@ window.LBPLCM_Sesion = (function(){
 const CONF = {"url": "https://htmqqervcrmgvxdlauyr.supabase.co", "key": "sb_publishable_dqaotumwyObfA06Zr7EGZA_-1jUJtLQ"};
 const CATALOGO = [{"id": "ArtesVisuales_1Medio", "asignatura": "Artes Visuales", "nivel": "1° Medio", "detalle": "Formación General", "ruta": "1° medio/Planilla_LBPLCM_ArtesVisuales_1Medio.html"}, {"id": "CienciasNaturales_1Medio", "asignatura": "Ciencias Naturales", "nivel": "1° Medio", "detalle": "Formación General", "ruta": "1° medio/Planilla_LBPLCM_CienciasNaturales_1Medio.html"}, {"id": "EducacionFisicaYSalud_1Medio", "asignatura": "Educación Física y Salud", "nivel": "1° Medio", "detalle": "Formación General", "ruta": "1° medio/Planilla_LBPLCM_EducacionFisicaYSalud_1Medio.html"}, {"id": "HistoriaGeografiaCsSociales_1Medio", "asignatura": "Historia, Geografía y Ciencias Sociales", "nivel": "1° Medio", "detalle": "Formación General", "ruta": "1° medio/Planilla_LBPLCM_HistoriaGeografiaCsSociales_1Medio.html"}, {"id": "Ingles_1Medio", "asignatura": "Inglés", "nivel": "1° Medio", "detalle": "Formación General", "ruta": "1° medio/Planilla_LBPLCM_Ingles_1Medio.html"}, {"id": "LenguaLiteratura_1Medio", "asignatura": "Lengua y Literatura", "nivel": "1° Medio", "detalle": "Formación General", "ruta": "1° medio/Planilla_LBPLCM_LenguaLiteratura_1Medio.html"}, {"id": "Matematica_1Medio", "asignatura": "Matemática", "nivel": "1° Medio", "detalle": "Formación General", "ruta": "1° medio/Planilla_LBPLCM_Matematica_1Medio.html"}, {"id": "Tecnologia_1Medio", "asignatura": "Tecnología", "nivel": "1° Medio", "detalle": "Formación General", "ruta": "1° medio/Planilla_LBPLCM_Tecnologia_1Medio.html"}, {"id": "ArtesVisuales_2Medio", "asignatura": "Artes Visuales", "nivel": "2° Medio", "detalle": "Formación General", "ruta": "2° medio/Planilla_LBPLCM_ArtesVisuales_2Medio.html"}, {"id": "CienciasNaturales_2Medio", "asignatura": "Ciencias Naturales", "nivel": "2° Medio", "detalle": "Formación General", "ruta": "2° medio/Planilla_LBPLCM_CienciasNaturales_2Medio.html"}, {"id": "EducacionFisicaYSalud_2Medio", "asignatura": "Educación Física y Salud", "nivel": "2° Medio", "detalle": "Formación General", "ruta": "2° medio/Planilla_LBPLCM_EducacionFisicaYSalud_2Medio.html"}, {"id": "HistoriaGeografiaCsSociales_2Medio", "asignatura": "Historia, Geografía y Ciencias Sociales", "nivel": "2° Medio", "detalle": "Formación General", "ruta": "2° medio/Planilla_LBPLCM_HistoriaGeografiaCsSociales_2Medio.html"}, {"id": "Ingles_2Medio", "asignatura": "Inglés", "nivel": "2° Medio", "detalle": "Formación General", "ruta": "2° medio/Planilla_LBPLCM_Ingles_2Medio.html"}, {"id": "LenguaLiteratura_2Medio", "asignatura": "Lengua y Literatura", "nivel": "2° Medio", "detalle": "Formación General", "ruta": "2° medio/Planilla_LBPLCM_LenguaLiteratura_2Medio.html"}, {"id": "Matematica_2Medio", "asignatura": "Matemática", "nivel": "2° Medio", "detalle": "Formación General", "ruta": "2° medio/Planilla_LBPLCM_Matematica_2Medio.html"}, {"id": "Tecnologia_2Medio", "asignatura": "Tecnología", "nivel": "2° Medio", "detalle": "Formación General", "ruta": "2° medio/Planilla_LBPLCM_Tecnologia_2Medio.html"}, {"id": "CienciasCiudadania_3Medio3", "asignatura": "Ciencias para la Ciudadanía", "nivel": "3° Medio", "detalle": "Formación General", "ruta": "3° medio/Planilla_LBPLCM_CienciasCiudadania_3Medio3.html"}, {"id": "EducacionCiudadana_3Medio3", "asignatura": "Educación Ciudadana", "nivel": "3° Medio", "detalle": "Formación General", "ruta": "3° medio/Planilla_LBPLCM_EducacionCiudadana_3Medio3.html"}, {"id": "EducacionFisicaSalud_3Medio3", "asignatura": "Educación Física y Salud", "nivel": "3° Medio", "detalle": "Formación General", "ruta": "3° medio/Planilla_LBPLCM_EducacionFisicaSalud_3Medio3.html"}, {"id": "Filosofia_3-4Medio3", "asignatura": "Filosofía", "nivel": "3° Medio", "detalle": "Formación General · 3° y 4° Medio · versión 3-4Medio3", "ruta": "3° medio/Planilla_LBPLCM_Filosofia_3-4Medio3.html", "etiqueta": "Filosofía (plan 3° y 4°)"}, {"id": "Filosofia_3Medio4", "asignatura": "Filosofía", "nivel": "3° Medio", "detalle": "Formación General · versión 3Medio4", "ruta": "3° medio/Planilla_LBPLCM_Filosofia_3Medio4.html", "etiqueta": "Filosofía (versión B)"}, {"id": "Filosofia_3Medio", "asignatura": "Filosofía", "nivel": "3° Medio", "detalle": "Formación General · versión 3Medio", "ruta": "3° medio/Filosofía/Planilla_LBPLCM_Filosofia_3Medio.html", "etiqueta": "Filosofía (versión A)"}, {"id": "Ingles_3Medio3", "asignatura": "Inglés", "nivel": "3° Medio", "detalle": "Formación General", "ruta": "3° medio/Planilla_LBPLCM_Ingles_3Medio3.html"}, {"id": "LenguaYLiteratura_3Medio3", "asignatura": "Lengua y Literatura", "nivel": "3° Medio", "detalle": "Formación General", "ruta": "3° medio/Planilla_LBPLCM_LenguaYLiteratura_3Medio3.html"}, {"id": "Matematica_3Medio3", "asignatura": "Matemática", "nivel": "3° Medio", "detalle": "Formación General", "ruta": "3° medio/Planilla_LBPLCM_Matematica_3Medio3.html"}, {"id": "CienciasCiudadania_4Medio", "asignatura": "Ciencias para la Ciudadanía", "nivel": "4° Medio", "detalle": "Formación General", "ruta": "4° medio/Planilla_LBPLCM_CienciasCiudadania_4Medio.html"}, {"id": "EducacionCiudadana_4Medio", "asignatura": "Educación Ciudadana", "nivel": "4° Medio", "detalle": "Formación General", "ruta": "4° medio/Planilla_LBPLCM_EducacionCiudadana_4Medio.html"}, {"id": "EducacionFisicaSalud1_4Medio", "asignatura": "Educación Física y Salud 1", "nivel": "4° Medio", "detalle": "Formación General", "ruta": "4° medio/Planilla_LBPLCM_EducacionFisicaSalud1_4Medio.html"}, {"id": "EducacionFisicaSalud2_4Medio", "asignatura": "Educación Física y Salud 2", "nivel": "4° Medio", "detalle": "Formación General", "ruta": "4° medio/Planilla_LBPLCM_EducacionFisicaSalud2_4Medio.html"}, {"id": "Filosofia_4Medio", "asignatura": "Filosofía", "nivel": "4° Medio", "detalle": "Formación General", "ruta": "4° medio/Planilla_LBPLCM_Filosofia_4Medio.html"}, {"id": "Ingles_4Medio", "asignatura": "Inglés", "nivel": "4° Medio", "detalle": "Formación General", "ruta": "4° medio/Planilla_LBPLCM_Ingles_4Medio.html"}, {"id": "LenguaLiteratura_4Medio", "asignatura": "Lengua y Literatura", "nivel": "4° Medio", "detalle": "Formación General", "ruta": "4° medio/Planilla_LBPLCM_LenguaLiteratura_4Medio.html"}, {"id": "Matematica_4Medio", "asignatura": "Matemática", "nivel": "4° Medio", "detalle": "Formación General", "ruta": "4° medio/Planilla_LBPLCM_Matematica_4Medio.html"}, {"id": "Administracion_RRHH", "asignatura": "Administración RR.HH.", "nivel": "Especialidades TP", "detalle": "Especialidad técnico-profesional · 3° y 4° Medio", "ruta": "3° medio/Administración/Planilla_LBPLCM_Administracion_RRHH (1).html", "cursos": ["3° Medio C", "4° Medio C"], "modulos": ["M1 · Utilización de Información Contable", "M2 · Gestión Comercial y Tributaria", "M3 · Procesos Administrativos", "M4 · Atención de Clientes", "M5 · Organización de Oficinas", "M6 · Aplicaciones Informáticas para la Gestión Administrativa", "MRH1 · Legislación Laboral", "MRH2 · Cálculo de Remuneración, Finiquitos y Obligaciones Laborales", "MRH3 · Desarrollo y Bienestar del Personal", "MRH4 · Dotación de Personal", "MRH5 · Emprendimiento y Empleabilidad"]}, {"id": "ConstruccionesMetalicas", "asignatura": "Construcciones Metálicas", "nivel": "Especialidades TP", "detalle": "Especialidad técnico-profesional · 3° y 4° Medio", "ruta": "3° medio/Construcciones Metálicas/Planilla_LBPLCM_ConstruccionesMetalicas (1).html", "cursos": ["3° Medio E", "4° Medio E"], "modulos": ["M1 · Lectura y Dibujo de Planos en Construcciones Metálicas", "M2 · Trazado de Partes y Piezas en Construcciones Metálicas", "M3 · Mantenimiento de Equipos y Herramientas en Construcciones Metálicas", "M4 · Mecanizado de Partes y Piezas Metálicas", "M5 · Corte y Soldadura en Construcciones Metálicas", "M6 · Armado y Montaje en Construcciones Metálicas", "M7 · Protección de Estructuras y Tratamientos de Residuos", "M8 · Cubicación de Materiales e Insumos en Construcciones Metálicas", "MC · Emprendimiento y Empleabilidad"]}, {"id": "Gastronomia", "asignatura": "Gastronomía", "nivel": "Especialidades TP", "detalle": "Especialidad técnico-profesional · 3° y 4° Medio", "ruta": "3° medio/Gastronomía/Planilla_LBPLCM_Gastronomia.html", "cursos": ["3° Medio D", "4° Medio D"], "modulos": ["M1 · Higiene para la Elaboración de Alimentos", "M2 · Elaboración de Alimentos de Baja Complejidad", "M3 · Recepción y Almacenamiento de Insumos", "M4 · Planificación de la Producción Gastronómica", "M5 · Preparación, Diseño y Montaje de Buffet", "M6 · Servicio de Comedores, Bares y Salones", "MC1 · Cocina Chilena", "MC2 · Innovación y Cocina Internacional", "MC3 · Elaboración de Bebidas Alcohólicas y Analcohólicas", "MC4 · Elaboración de Menús y Carta", "MC5 · Emprendimiento y Empleabilidad", "MP1 · Elaboración de Masas y Pastas", "MP2 · Elaboración de Productos de Repostería", "MP3 · Elaboración de Productos de Pastelería", "MP4 · Innovación en la Pastelería y Repostería", "MP5 · Emprendimiento y Empleabilidad"]}, {"id": "MecanicaAutomotriz", "asignatura": "Mecánica Automotriz", "nivel": "Especialidades TP", "detalle": "Especialidad técnico-profesional · 3° y 4° Medio", "ruta": "3° medio/Mecánica Automotriz/Planilla_LBPLCM_MecanicaAutomotriz (1).html", "cursos": ["3° Medio A", "4° Medio A"], "modulos": ["M1 · Ajuste de Motores", "M2 · Lectura de Planos y Manuales Técnicos", "M3 · Manejo de Residuos y Desechos Automotrices", "M4 · Mantenimiento de Sistemas de Seguridad y Confortabilidad", "M5 · Mantenimiento de Sistemas Eléctricos y Electrónicos", "M6 · Mantenimiento de Motores", "M7 · Mantenimiento de Sistemas Hidráulicos y Neumáticos", "M8 · Mantenimiento de los Sistemas de Transmisión y Frenos", "M9 · Mantenimiento de Sistemas de Dirección y Suspensión", "M. Común · Emprendimiento y Empleabilidad"]}, {"id": "Turismo1", "asignatura": "Turismo", "nivel": "Especialidades TP", "detalle": "Especialidad técnico-profesional · 3° y 4° Medio", "ruta": "3° medio/Turismo/Planilla_LBPLCM_Turismo1.html", "cursos": ["3° Medio B", "4° Medio B"], "modulos": ["M1 · Sistemas de Reservas", "M2 · Atención Turística al Cliente", "M3 · Patrimonio, Cultura y Atractivos Turísticos de Chile", "M4 · Prevención y Seguridad en Programas Turísticos", "M5 · Inglés para la Comunicación Oral en Turismo", "M6 · Patrimonio, Cultura y Atractivos Turísticos del Mundo", "M7 · Conducción de Grupos Turísticos", "M8 · Elaboración de Programas Turísticos", "M9 · Inglés para la Comunicación Escrita en Turismo", "M10 · Emprendimiento y Empleabilidad"]}];
 const DOMINIO = "@slepm.cl";
+const CLAVE_PROVISORIA = "LBPLCM2026";
 const LETRAS = ["A","B","C","D","E"];
 const NIVELES = ["1° Medio","2° Medio","3° Medio","4° Medio"];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -466,16 +468,19 @@ function formAcceso(cual){
   $("#r-tit").textContent = act ? "Activa tu cuenta" : "Recuperar contraseña";
   $("#r-sub").textContent = act ? "Escribe tu correo institucional. Te enviaremos un código de 6 dígitos para que crees tu contraseña."
                                 : "Te enviaremos un código de 6 dígitos a tu correo institucional para crear una contraseña nueva.";
-  $("#f-rec").dataset.enlace = ""; $("#r-code").classList.remove("hidden"); $("label[for=r-code]").classList.remove("hidden"); $("#r-reenviar").parentElement.classList.remove("hidden");
+  $("#f-rec").dataset.enlace = ""; $("#r-mail").readOnly = false; $("#f-rec .pasos").classList.remove("hidden"); $("#f-rec [data-ir=login]").textContent = "← Volver a ingresar"; $("#r-code").classList.remove("hidden"); $("label[for=r-code]").classList.remove("hidden"); $("#r-reenviar").parentElement.classList.remove("hidden");
   $("#r-paso1").classList.remove("hidden"); $("#r-paso2").classList.add("hidden");
   $("#r-p1").classList.add("on"); $("#r-p2").classList.remove("on");
   $("#r-mail").value = $("#l-mail").value; msg($("#r-msg"), "");
   setTimeout(() => $("#r-mail").focus(), 30);
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) formAcceso(b.dataset.ir); });
+document.addEventListener("click", async e => { const b = e.target.closest("[data-ir]"); if (!b) return;
+  if (b.dataset.ir === "login" && $("#f-rec").dataset.enlace === "provisoria" && sb) { try { await sb.auth.signOut(); } catch(_){} }
+  formAcceso(b.dataset.ir); });
 $$(".ver").forEach(b => b.onclick = () => { const i = $("#" + b.dataset.for); i.type = i.type === "password" ? "text" : "password"; b.setAttribute("aria-label", i.type === "password" ? "Mostrar contraseña" : "Ocultar contraseña"); });
 
 /* ───────── Ingreso con contraseña ───────── */
+$("#l-olvido").onclick = () => msg($("#l-msg"), "Pídele a UTP que restablezca tu clave. Te entregará una clave provisoria y al entrar crearás una nueva.", "warn");
 $("#f-login").onsubmit = async e => {
   e.preventDefault();
   const email = $("#l-mail").value.trim().toLowerCase(), password = $("#l-pass").value, m = $("#l-msg");
@@ -526,10 +531,11 @@ $("#f-rec").onsubmit = async e => {
   if ($("#r-paso2").classList.contains("hidden")) return enviarCodigo();
   const email = $("#r-mail").value.trim().toLowerCase(), token = $("#r-code").value.trim(), p1 = $("#r-p1i").value, p2 = $("#r-p2i").value, m = $("#r-msg");
   const r = evaluar(p1);
-  const porEnlace = $("#f-rec").dataset.enlace === "1";
+  const porEnlace = $("#f-rec").dataset.enlace === "1" || $("#f-rec").dataset.enlace === "provisoria";
   if (!porEnlace && token.length !== 6) return msg(m, "Escribe el código de 6 dígitos que llegó a tu correo.", "err");
   if (!r.largo || !r.mayNum) return msg(m, "La contraseña debe tener al menos 8 caracteres, una mayúscula y un número.", "err");
   if (p1 !== p2) return msg(m, "Las dos contraseñas no coinciden.", "err");
+  if (p1.toUpperCase() === CLAVE_PROVISORIA) return msg(m, "Elige una contraseña distinta de la clave provisoria.", "err");
   $("#r-guardar").disabled = true; msg(m, "Verificando código…");
   let v = { data: {}, error: null };
   if (!porEnlace) {
@@ -538,7 +544,7 @@ $("#f-rec").onsubmit = async e => {
   }
   if (v.error) { $("#r-guardar").disabled = false; return msg(m, "Código incorrecto o vencido. Pide uno nuevo.", "err"); }
   msg(m, "Guardando tu contraseña…");
-  const u = await sb.auth.updateUser({ password: p1 });
+  const u = await sb.auth.updateUser({ password: p1, data: { debe_cambiar: false } });
   $("#r-guardar").disabled = false;
   if (u.error) return msg(m, "No se pudo guardar la contraseña: " + (/same|different/i.test(u.error.message) ? "debe ser distinta de la anterior." : u.error.message), "err");
   $("#r-p1i").value = $("#r-p2i").value = $("#r-code").value = "";
@@ -547,20 +553,24 @@ $("#f-rec").onsubmit = async e => {
   toast("Contraseña guardada. Desde ahora ingresa con tu correo y esta contraseña.");
 };
 
-function crearClaveTrasEnlace(email){
+function crearClaveTrasEnlace(email, provisoria){
   formAcceso("activar");
-  $("#f-rec").dataset.enlace = "1";
+  $("#f-rec").dataset.enlace = provisoria ? "provisoria" : "1";
   $("#r-tit").textContent = "Crea tu contraseña";
-  $("#r-sub").textContent = "Tu correo quedó verificado. Elige la contraseña con la que entrarás desde ahora.";
+  $("#r-sub").textContent = provisoria ? "Entraste con una clave provisoria. Elige ahora tu propia contraseña: solo tú la conocerás."
+                                       : "Tu correo quedó verificado. Elige la contraseña con la que entrarás desde ahora.";
+  $("#r-mail").value = email; $("#r-mail").readOnly = true;
   $("#r-mail").value = email;
   $("#r-paso1").classList.add("hidden"); $("#r-paso2").classList.remove("hidden"); $("#r-p2").classList.add("on");
-$("#r-code").classList.add("hidden"); $("label[for=r-code]").classList.add("hidden");
+  $("#r-code").classList.add("hidden"); $("label[for=r-code]").classList.add("hidden");
+  $("#f-rec .pasos").classList.add("hidden"); $("#f-rec [data-ir=login]").textContent = "Salir";
   $("#r-reenviar").parentElement.classList.add("hidden");
   reglas(); setTimeout(() => $("#r-p1i").focus(), 30);
 }
 
 /* ───────── Sesión ───────── */
 async function entrar(u){
+  if (u && u.user_metadata && u.user_metadata.debe_cambiar) { crearClaveTrasEnlace(u.email, true); return; }
   user = u;
   const r = await sb.from("perfiles").select("*").eq("email", user.email.toLowerCase()).maybeSingle();
   perfil = r.data || { email: user.email, nombre: null, rol: "docente" };
@@ -843,20 +853,40 @@ async function cargarDocentes(){
       ${[["docente","Docente"],["utp","UTP"],["admin","Administrador"]].map(([v, t]) => `<option value="${v}" ${p.rol===v?"selected":""} ${!esAdmin() && v!=="docente" && p.rol!==v ? "disabled" : ""}>${t}</option>`).join("")}</select>`;
   };
   $("#d-filas").innerHTML = docentes.map(p => `<tr><td><b>${esc(p.nombre || "—")}</b></td><td>${esc(p.email)}</td><td>${rolSel(p)}</td><td>${cuenta[p.email] || 0} en ${anio}</td>
+    <td>${p.email !== user.email.toLowerCase() && (esAdmin() || p.rol !== "admin") ? `<button class="btn sec sm d-reset" data-mail="${esc(p.email)}">Restablecer clave</button>` : ""}</td>
     <td>${esAdmin() && p.email !== user.email.toLowerCase() ? `<button class="linkbtn d-del" data-mail="${esc(p.email)}">Quitar</button>` : ""}</td></tr>`).join("");
   $$(".d-rol").forEach(s => s.onchange = async () => { const r = await sb.from("perfiles").update({ rol: s.value }).eq("email", s.dataset.mail); toast(r.error ? "No se cambió el rol: " + r.error.message : "Rol actualizado.", !!r.error); cargarDocentes(); });
+  $$(".d-reset").forEach(b => b.onclick = async () => {
+    const clave = ($("#d-clave").value || CLAVE_PROVISORIA).trim();
+    if (!confirm("¿Restablecer la clave de " + b.dataset.mail + "?\nQuedará con la clave provisoria «" + clave + "» y deberá crear una nueva al entrar.")) return;
+    b.disabled = true; const r = await cuentas("restablecer", [{ email: b.dataset.mail, clave }]); b.disabled = false;
+    if (r) toast(r[0].ok ? "Clave restablecida. Entrega a " + b.dataset.mail + " la clave «" + clave + "»." : "No se pudo: " + r[0].error, !r[0].ok);
+  });
   $$(".d-del").forEach(b => b.onclick = async () => {
     if (!confirm("¿Quitar a " + b.dataset.mail + "?\nTambién se borran sus asignaciones. Sus planillas guardadas no se borran.")) return;
     const r = await sb.from("perfiles").delete().eq("email", b.dataset.mail); toast(r.error ? "No se pudo quitar: " + r.error.message : "Docente quitado.", !!r.error); cargarDocentes();
   });
 }
+async function cuentas(accion, docentes){
+  const { data, error } = await sb.functions.invoke("admin-docentes", { body: { accion, docentes } });
+  if (error) {
+    let txt = error.message; try { const b = await error.context.json(); if (b && b.error) txt = b.error; } catch(_){}
+    toast("No se pudo completar: " + txt, true); return null;
+  }
+  return data.resultados || [];
+}
 async function agregarDocentes(lista){
   const malos = lista.filter(p => !p.email.endsWith(DOMINIO));
-  if (malos.length) return toast("Solo correos " + DOMINIO + ": revisa " + malos.map(m => m.email).join(", "), true);
-  const r = await sb.from("perfiles").upsert(lista, { onConflict: "email" });
-  toast(r.error ? "No se pudo agregar: " + r.error.message : (lista.length === 1 ? "Docente agregado." : lista.length + " docentes agregados."), !!r.error);
-  if (!r.error) cargarDocentes();
-  return !r.error;
+  if (malos.length) { toast("Solo correos " + DOMINIO + ": revisa " + malos.map(m => m.email).join(", "), true); return false; }
+  const clave = ($("#d-clave").value || "").trim();
+  if (clave.length < 8) { toast("La clave provisoria debe tener al menos 8 caracteres.", true); return false; }
+  const r = await cuentas("crear", lista.map(p => Object.assign({ clave }, p)));
+  if (!r) return false;
+  const ok = r.filter(x => x.ok), mal = r.filter(x => !x.ok);
+  toast(mal.length ? ok.length + " listos. Con problema: " + mal.map(x => x.email + " (" + x.error + ")").join("; ")
+                   : (ok.length === 1 ? "Cuenta lista. Clave provisoria: «" + clave + "»." : ok.length + " cuentas listas con la clave «" + clave + "»."), !!mal.length);
+  cargarDocentes();
+  return !mal.length;
 }
 $("#d-form").onsubmit = async e => {
   e.preventDefault();

@@ -2845,7 +2845,7 @@ function mostrarLogin(){
    <label for="lc-pass">Contraseña</label><input id="lc-pass" type="password" autocomplete="current-password">
    <button class="bt" type="submit">Ingresar</button></form>
    <p class="msg" id="lc-msg"></p>
-   <p class="msg">¿Primera vez u olvidaste tu contraseña? Hazlo en la <a href="${esc(portal())}">portada</a>.</p>
+   <p class="msg">¿Primera vez? Usa la clave provisoria que te dio UTP. ¿Olvidaste tu contraseña? Pídele a UTP que la restablezca.</p>
    <button class="bt sec" id="lc-skip">Trabajar sin cuenta (solo en este equipo)</button></div>`);
   const msg = (t,e) => { const m=d.querySelector("#lc-msg"); m.textContent=t; m.className="msg"+(e?" err":""); };
   const mail = d.querySelector("#lc-mail");
@@ -2976,6 +2976,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 window.addEventListener("beforeunload", e => { if (user && fila) { try { const j = JSON.stringify(A.get()); if (j !== ultimo) { guardarLocal(fila.curso, JSON.parse(j), false); guardar(false); e.preventDefault(); e.returnValue = ""; } } catch(_){} } });
 
 async function iniciarSesion(){
+  if (user && user.user_metadata && user.user_metadata.debe_cambiar) { location.href = portal(); return; }
   pintar("sv", "Conectando…");
   if (S) S.iniciar({ chip, alCerrar: async inact => { await salir(inact); } });
   try {
