@@ -2752,8 +2752,15 @@ const css = `
 @media print{#lc-sello{display:none!important}}
 #lc-bar #lc-min{width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:15px;line-height:1;flex-shrink:0}
 #lc-bar #lc-min:hover,#lc-bar #lc-min:focus-visible{background:rgba(255,255,255,.14);outline:none}
-#lc-bar.min{gap:8px;padding-right:8px}
-#lc-bar.min > :not(.st):not(#lc-min){display:none!important}
+#lc-bar.min{left:auto;right:0;bottom:auto;top:var(--lc-y,50%);transform:translateY(-50%);width:50px;height:54px;padding:0;gap:0;justify-content:center;flex-wrap:nowrap;
+ border-top:none;border-left:4px solid #FFB001;border-radius:28px 0 0 28px;cursor:grab;touch-action:none;user-select:none;box-shadow:-4px 4px 18px rgba(17,8,51,.3)}
+#lc-bar.min.arrastrando{cursor:grabbing;opacity:.92}
+#lc-bar.min > :not(.st){display:none!important}
+#lc-bar.min .st .tx{display:none}
+#lc-bar.min .st{position:relative;width:26px;height:20px;justify-content:center}
+#lc-bar.min .st::before{content:"";width:26px;height:18px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath fill='%23fff' d='M19.4 6.1A7 7 0 0 0 6.3 4.4 5.5 5.5 0 0 0 6 15.4h13a4.6 4.6 0 0 0 .4-9.3z'/%3E%3C/svg%3E")}
+#lc-bar.min .st .dot{position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border:2px solid #110833}
+#lc-bar.min:focus-visible{outline:3px solid #FFD500;outline-offset:2px}
 @media print{#lc-bar,#lc-ov{display:none!important}}`;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -2786,17 +2793,15 @@ const TP = Array.isArray(C.cursos) && C.cursos.length;   // especialidad: cursos
 function pintar(estado, texto){
   const cursos = (window.__lcCursos || []);
   const mods = fila ? asignadas.filter(a => a.curso === fila.curso && a.modulo).map(a => a.modulo.split(" · ")[0]) : [];
-  bar.innerHTML = `<span class="st ${estado}"><span class="dot"></span>${esc(texto)}</span>` +
+  bar.innerHTML = `<span class="st ${estado}"><span class="dot"></span><span class="tx">${esc(texto)}</span></span>` +
     (user ? `<select id="lc-curso" aria-label="Curso">${cursos.map(c=>`<option ${fila&&c===fila.curso?"selected":""}>${esc(c)}</option>`).join("")}<option value="__otro">Otro curso…</option></select>
       ${mods.length ? `<span class="mods" title="Módulos asignados por UTP">Tus módulos: ${esc(mods.join(", "))}</span>` : ""}
       <span class="who">${esc(user.email)} · ${ANIO}</span><button id="lc-home" title="Volver a la portada">Portada</button><button id="lc-out" title="Cerrar sesión">Salir</button>`
       : (configurado ? `<button id="lc-in">Iniciar sesión</button>` : ""));
   if (user) bar.insertBefore(chip, bar.querySelector(".who"));
-  { const min = (() => { try { return localStorage.getItem("lbplcm-barra-min") === "1"; } catch (e) { return false; } })();
-    const t = document.createElement("button"); t.id = "lc-min"; t.type = "button";
-    const pintar = m => { bar.classList.toggle("min", m); t.textContent = m ? "▸" : "◂"; t.title = m ? "Desplegar barra" : "Contraer barra"; t.setAttribute("aria-label", t.title); t.setAttribute("aria-expanded", String(!m)); };
-    t.onclick = () => { const m = !bar.classList.contains("min"); try { localStorage.setItem("lbplcm-barra-min", m ? "1" : "0"); } catch (e) {} pintar(m); };
-    bar.appendChild(t); pintar(min); }
+  { const t = document.createElement("button"); t.id = "lc-min"; t.type = "button"; t.textContent = "▸"; t.title = "Contraer barra al borde"; t.setAttribute("aria-label", t.title);
+    t.onclick = e => { e.stopPropagation(); barraMin(true); };
+    bar.appendChild(t); barraMin(barraMin.estado, true); bar.title = bar.classList.contains("min") ? texto + " · clic para desplegar" : ""; }
   const s = document.getElementById("lc-curso"); if (s) s.onchange = () => cambiarCurso(s.value);
   const o = document.getElementById("lc-out"); if (o) o.onclick = () => salir(false);
   const i = document.getElementById("lc-in"); if (i) i.onclick = mostrarLogin;
@@ -2804,6 +2809,33 @@ function pintar(estado, texto){
 }
 
 /* ── Copia local (respaldo sin conexión) ── */
+
+/* Barra: contraída por defecto como burbuja en el borde derecho (se puede subir o bajar arrastrando). */
+function barraMin(m, soloPintar){
+  barraMin.estado = m;
+  if (!soloPintar) try { localStorage.setItem("lbplcm-barra-min2", m ? "1" : "0"); } catch (e) {}
+  bar.classList.toggle("min", m);
+  bar.setAttribute("role", m ? "button" : ""); bar.tabIndex = m ? 0 : -1;
+  bar.setAttribute("aria-label", m ? "Barra de la planilla: desplegar" : "Barra de la planilla");
+  const st = bar.querySelector(".st .tx"); bar.title = m && st ? st.textContent + " · clic para desplegar" : "";
+}
+barraMin.estado = (() => { try { return localStorage.getItem("lbplcm-barra-min2") !== "0"; } catch (e) { return true; } })();
+try { const y = parseFloat(localStorage.getItem("lbplcm-barra-y")); if (y >= 5 && y <= 95) bar.style.setProperty("--lc-y", y + "%"); } catch (e) {}
+(() => {
+  let ini = null, movio = false;
+  bar.addEventListener("pointerdown", e => { if (!bar.classList.contains("min")) return; ini = { y: e.clientY }; movio = false; try { bar.setPointerCapture(e.pointerId); } catch (_) {} });
+  bar.addEventListener("pointermove", e => {
+    if (!ini) return;
+    if (Math.abs(e.clientY - ini.y) > 5) movio = true;
+    if (movio) { bar.classList.add("arrastrando"); const y = Math.min(95, Math.max(5, e.clientY / innerHeight * 100)); bar.style.setProperty("--lc-y", y + "%"); }
+  });
+  bar.addEventListener("pointerup", () => {
+    if (!ini) return; ini = null; bar.classList.remove("arrastrando");
+    if (movio) { try { localStorage.setItem("lbplcm-barra-y", parseFloat(bar.style.getPropertyValue("--lc-y")) || 50); } catch (_) {} }
+    else barraMin(false);
+  });
+  bar.addEventListener("keydown", e => { if (bar.classList.contains("min") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); barraMin(false); } });
+})();
 const LK = curso => LKEY + "|" + ANIO + "|" + curso;
 function local(curso){ try { return JSON.parse(localStorage.getItem(LK(curso)) || "null"); } catch(e){ return null; } }
 function guardarLocal(curso, data, sync){ try { localStorage.setItem(LK(curso), JSON.stringify({data, t:Date.now(), sync})); } catch(e){} }
@@ -2884,8 +2916,8 @@ async function abrirCurso(curso){
   if (data) {
     fila = data;
     let usar = data.data;
-    if (loc && !loc.sync && loc.t > new Date(data.updated_at).getTime() &&
-        confirm("Hay cambios de este equipo que no alcanzaron a subirse a la nube (" + hora(loc.t) + ").\n¿Usar esos cambios?")) usar = loc.data;
+    // Cambios de este equipo que no alcanzaron a subirse (cierre sin internet, etc.): se usan y se suben solos
+    if (loc && !loc.sync && loc.t > new Date(data.updated_at).getTime() && JSON.stringify(loc.data) !== JSON.stringify(data.data)) usar = loc.data;
     aplicar(usar);
     ultimo = JSON.stringify(data.data);
     if (FECHA && FECHA !== data.fecha_inicio) {
@@ -2948,7 +2980,21 @@ setInterval(() => { if (pendiente && navigator.onLine) guardar(true); }, 30000);
 window.addEventListener("online", () => { if (pendiente) guardar(true); });
 ["input","change","click","keyup"].forEach(ev => document.addEventListener(ev, e => { if (!e.target.closest || !e.target.closest("#lc-bar,#lc-ov,#lbs-ov")) programar(); }, true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardar(false); });
-window.addEventListener("beforeunload", e => { if (user && fila) { try { const j = JSON.stringify(A.get()); if (j !== ultimo) { guardarLocal(fila.curso, JSON.parse(j), false); guardar(false); e.preventDefault(); e.returnValue = ""; } } catch(_){} } });
+let tok = null;
+function guardarAlSalir(){
+  if (!user || !fila) return;
+  try {
+    const data = A.get(), json = JSON.stringify(data);
+    if (json === ultimo && !pendiente) return;
+    guardarLocal(fila.curso, data, false);          // queda en el equipo y se sube al volver a abrir (o al recuperar internet)
+    const body = JSON.stringify({ data });
+    if (tok && navigator.onLine && body.length < 60000)
+      fetch(C.url + "/rest/v1/planillas?id=eq." + encodeURIComponent(fila.id) + "&updated_at=eq." + encodeURIComponent(fila.updated_at), {
+        method: "PATCH", keepalive: true, headers: { apikey: C.key, Authorization: "Bearer " + tok, "Content-Type": "application/json", Prefer: "return=minimal" }, body });
+  } catch (_) {}
+}
+window.addEventListener("pagehide", guardarAlSalir);
+window.addEventListener("beforeunload", guardarAlSalir);
 
 async function iniciarSesion(){
   if (user && user.user_metadata && user.user_metadata.debe_cambiar) { location.href = portal(); return; }
@@ -2984,8 +3030,9 @@ async function arrancar(){
   try {
     if (!window.supabase) await new Promise((ok, ko) => { const s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"; s.onload=ok; s.onerror=ko; document.head.appendChild(s); });
     sb = window.supabase.createClient(C.url, C.key, { auth:{ persistSession:true, autoRefreshToken:true, storageKey:"lbplcm-auth", storage: S ? S.storage : undefined } });
-    sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT" && user) { if (S) S.detener(); user = null; fila = null; pintar("", "Sesión cerrada en otra pestaña"); mostrarLogin(); } });
+    sb.auth.onAuthStateChange((ev, ses) => { tok = ses ? ses.access_token : tok; if (ev === "SIGNED_OUT" && user) { if (S) S.detener(); user = null; fila = null; pintar("", "Sesión cerrada en otra pestaña"); mostrarLogin(); } });
     const { data } = await sb.auth.getSession();
+    tok = data && data.session ? data.session.access_token : null;
     if (data.session && S && S.vencida()) { await sb.auth.signOut(); location.href = portal("?cerrada=1"); return; }
     user = data.session ? data.session.user : null;
     if (user) await iniciarSesion(); else { pintar("", "Sin sesión"); mostrarLogin(); }
