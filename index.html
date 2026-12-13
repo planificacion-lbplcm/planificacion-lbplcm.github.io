@@ -249,6 +249,99 @@ body{zoom:var(--z,1)}
 .lic{text-align:center;font-size:13px;color:var(--gris);padding:18px 16px 26px;line-height:1.5;background:#fff;border-top:1px solid var(--linea)}
 .lic a{color:var(--azul)}
 @media print{header.top,.herr,.pest{display:none!important}}
+
+/* ═════ Tema formal institucional ═════ */
+:root{--borde:#E3E4EA;--texto2:#6B6980;--texto3:#7A7890}
+body{background:#F5F6F8}
+header.top{padding:0 clamp(16px,3.5vw,48px);min-height:68px;align-items:stretch;border-bottom:3px solid var(--dorado)}
+header.top .marca,header.top .der-top{align-self:center}
+.marca .t2{font:700 16px Montserrat,system-ui,sans-serif;letter-spacing:.01em}.marca .t2 em{color:#fff}
+.marca .t1{font-size:10.5px;letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.sello{width:44px;height:44px}.sello img{width:38px}
+nav.tabs{gap:clamp(14px,1.8vw,26px);align-items:stretch}
+nav.tabs button{border-radius:0;padding:0;font:600 13.5px Montserrat,system-ui,sans-serif;color:rgba(255,255,255,.7);border-bottom:2px solid transparent;margin-bottom:-3px;background:none!important}
+nav.tabs button:hover{color:#fff}
+nav.tabs button[aria-current=page]{color:#fff;border-bottom-color:var(--dorado);background:none}
+@media (max-width:1300px){header.top nav.tabs{min-height:44px}}
+@media (max-width:1560px){nav.tabs button{padding:0}}
+.salir{border-radius:6px;border:1px solid rgba(255,255,255,.35);font-weight:600}
+.rol{border-radius:4px}
+main{padding-top:28px}
+.mig{font:600 11.5px Montserrat,system-ui,sans-serif;letter-spacing:.08em;color:var(--texto3);text-transform:uppercase;margin-bottom:6px}
+.hola h1{font:700 24px Montserrat,system-ui,sans-serif;letter-spacing:-.005em}
+.hola p{color:var(--texto2);font-size:15px}
+.panel{border:1px solid var(--borde);border-radius:6px;padding:20px 22px;box-shadow:none}
+.panel h2{font:700 17px Montserrat,system-ui,sans-serif}
+.btn{border-radius:6px;padding:10px 16px;font:600 13.5px Montserrat,system-ui,sans-serif;letter-spacing:.01em}
+.btn.pri{background:var(--noche)}.btn.pri:hover:not(:disabled){background:#2a1f63}
+.btn.sec{border:1px solid #C9CAD4;color:var(--noche)}.btn.sec:hover{border-color:var(--noche)}
+.herr select,.herr input,.inp,.vin select,.vin input,#u-buscar{border-radius:6px!important;border:1px solid #D5D6DE!important}
+.kpis{gap:0;background:#fff;border:1px solid var(--borde);border-radius:6px;overflow:hidden}
+.kpi{border:0;border-left:1px solid var(--borde);border-radius:0;padding:16px 20px}
+.kpi:first-child{border-left:0}
+.kpi b{font:700 24px Montserrat,system-ui,sans-serif;color:#1B1838;margin-top:4px}
+.kpi span{display:block;font:600 11px Montserrat,system-ui,sans-serif;letter-spacing:.07em;color:var(--texto3);order:-1}
+.kpi{display:flex;flex-direction:column}
+.pest{gap:24px;border-bottom:1px solid var(--borde);margin-bottom:20px}
+.pest button{border:0!important;border-radius:0;background:none!important;color:var(--texto2)!important;padding:10px 0;font:600 13.5px Montserrat,system-ui,sans-serif;border-bottom:2px solid transparent!important;margin-bottom:-1px}
+.pest button[aria-selected=true]{color:var(--noche)!important;border-bottom-color:var(--noche)!important}
+.tabla th{background:#FAFAFB;color:var(--texto3);border-bottom:1px solid var(--borde);font:600 11px Montserrat,system-ui,sans-serif;letter-spacing:.08em}
+.tabla td{border-top:1px solid #EEEFF3;font-size:14.5px}
+.grupo{border-radius:6px!important;border:1px solid var(--borde)}
+.grupo .gh h2{font:700 16px Montserrat,system-ui,sans-serif}
+.grupo .gh .dot{display:none}
+.mat th{background:#FAFAFB;color:var(--texto3);font:600 11px Montserrat,system-ui,sans-serif;letter-spacing:.06em}
+.mat td:first-child{font-weight:600;font-size:14.5px}
+.mat select{border-radius:6px;border:1px solid #D5D6DE;font-weight:600}
+.mat select.libre{border:1px dashed #D9A213;background:#FFFBF0;color:#8A6A10}
+.mat .co{display:block;font-size:12px;color:var(--texto3);margin-top:3px;line-height:1.3}
+.vin{border:1px solid var(--borde);border-radius:6px}
+.vin.ok{border-color:var(--borde)}.vin.act{border-color:var(--noche);box-shadow:none}
+.vin.act .n{background:var(--noche)}
+.chip{border-radius:4px}
+.vacio{border-radius:6px}
+.ini-fecha{color:var(--texto3);letter-spacing:.1em}
+.ini-tit{font:700 clamp(26px,2.8vw,34px)/1.15 Montserrat,system-ui,sans-serif}
+.ini-tit mark{background:none;color:inherit;border-bottom:3px solid var(--dorado);padding:0}
+.ini-dia{border-radius:8px}
+.btn-p{border-radius:6px;background:var(--noche);border-color:var(--noche);font-weight:600}
+.btn-p.sec{border:1px solid #C9CAD4;color:var(--noche)}
+.ini-otra{border-radius:6px;border-color:var(--borde)}
+.ini-otra summary::before{border-radius:4px}
+.fila-p .pb i{height:4px}
+.lbs-chip{border-radius:6px}
+.scroll{border:1px solid var(--borde);border-radius:6px}.panel .scroll,.tp-main .scroll,.grupo.scroll .scroll{border:0;border-radius:0}
+/* Docentes */
+.d-tabs{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 16px;border-bottom:1px solid var(--borde)}
+.d-tabs .pest{border:0;margin:0}
+.d-tabs input{border:1px solid #D5D6DE;border-radius:6px;padding:8px 12px;width:280px;max-width:100%;font-size:14px}
+.ini2{width:32px;height:32px;border-radius:50%;background:#E9E8F0;color:var(--noche);font:700 11.5px Montserrat,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.est-a{display:inline-flex;align-items:center;gap:7px}.est-a::before{content:"";width:7px;height:7px;border-radius:50%;background:#1E8E4E}
+.est-p{display:inline-flex;align-items:center;gap:7px;color:#8A6A10}.est-p::before{content:"";width:7px;height:7px;border-radius:50%;background:#D9A213}
+.menu{position:relative;display:inline-block}.menu summary{list-style:none;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu .mi{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--borde);border-radius:6px;box-shadow:0 10px 30px rgba(17,8,51,.12);min-width:250px;z-index:20;padding:6px;white-space:nowrap}
+.menu .mi button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-radius:4px;font:600 13.5px 'Source Sans 3',system-ui,sans-serif;cursor:pointer;color:var(--noche)}
+.menu .mi button:hover{background:#F2F2F6}.menu .mi button.peligro{color:#B42318}
+.aviso-f{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--borde);border-left:3px solid #D9A213;border-radius:6px;padding:14px 20px;margin-bottom:20px;font-size:14.5px}
+/* Panel UTP · especialidades */
+.tp-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.tp-lado{background:#fff;border:1px solid var(--borde);border-radius:6px;padding:8px}
+.tp-lado button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;background:none;border-radius:5px;cursor:pointer;text-align:left;font:400 14.5px 'Source Sans 3',system-ui,sans-serif;color:var(--noche)}
+.tp-lado button img{width:28px;height:28px;object-fit:contain}.tp-lado button span{flex:1}.tp-lado button small{color:var(--texto3);font-size:12.5px}
+.tp-lado button[aria-pressed=true]{background:#F0F0F5;font-weight:700}
+.tp-main{background:#fff;border:1px solid var(--borde);border-radius:6px;overflow:hidden}
+.tp-cab{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--borde)}
+.tp-cab h2{font:700 16px Montserrat,system-ui,sans-serif}.tp-cab p{font-size:13.5px;color:var(--texto3);margin-top:2px}
+.seg2{display:inline-flex;border:1px solid #C9CAD4;border-radius:6px;overflow:hidden}.seg2 button{border:0;background:#fff;padding:7px 14px;font:600 13px Montserrat,system-ui,sans-serif;cursor:pointer;color:var(--noche)}.seg2 button[aria-pressed=true]{background:var(--noche);color:#fff}
+.tp-t{width:100%;border-collapse:collapse}.tp-t th{font:600 11px Montserrat,system-ui,sans-serif;letter-spacing:.08em;color:var(--texto3);text-transform:uppercase;text-align:left;padding:11px 16px;background:#FAFAFB;border-bottom:1px solid var(--borde)}
+.tp-t td{padding:12px 16px;border-top:1px solid #EEEFF3;font-size:14.5px;vertical-align:middle}
+.tp-t .cod{font:700 13px Montserrat,system-ui,sans-serif;width:64px}
+.resp{display:flex;align-items:center;gap:8px;margin:2px 0;flex-wrap:wrap}.resp b{font-weight:600;white-space:nowrap}
+.sello-t{font:600 10.5px Montserrat,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--noche);border-radius:4px;padding:1px 6px}
+.sello-t.r{border-color:#C9CAD4;color:var(--texto3)}
+.tp-t select{border:1px solid #D5D6DE;border-radius:6px;padding:6px 8px;font-size:13.5px;max-width:220px}
+.tp-pie{padding:12px 18px;border-top:1px solid #EEEFF3;font-size:13px;color:var(--texto3)}
+@media (max-width:900px){.tp-wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -370,7 +463,7 @@ body{zoom:var(--z,1)}
 
     <!-- Mis planificaciones / descarga masiva -->
     <section id="t-mis" class="hidden">
-      <div class="hola"><div><h1 id="mis-tit">Mis planificaciones</h1><p>Marca las que quieras y descárgalas juntas en un archivo .zip.</p></div>
+      <div class="hola"><div><div class="mig">Planificación · Mis planificaciones</div><h1 id="mis-tit">Mis planificaciones</h1><p>Marca las que quieras y descárgalas juntas en un archivo .zip.</p></div>
         <div class="herr">
           <select id="m-anio" aria-label="Año"></select>
           <select id="m-alcance" aria-label="Alcance" class="solo-utp"><option value="mias">Solo mías</option><option value="liceo">Todo el liceo</option></select>
@@ -385,7 +478,7 @@ body{zoom:var(--z,1)}
 
     <!-- Panel UTP -->
     <section id="t-utp" class="hidden">
-      <div class="hola"><div><h1>Asignación de asignaturas y módulos</h1><p>Elige en cada viñeta al docente responsable. El docente verá la planilla al ingresar.</p></div>
+      <div class="hola"><div><div class="mig">Panel UTP · Asignación</div><h1>Asignación de asignaturas y módulos</h1><p>Responsables por asignatura y módulo. Año académico seleccionado.</p></div>
         <div class="herr"><select id="u-anio" aria-label="Año"></select><input id="u-buscar" type="search" placeholder="Buscar asignatura o docente" aria-label="Buscar"></div></div>
       <div class="kpis" id="u-kpis"></div>
       <div class="pest" role="tablist" aria-label="Nivel" id="u-pest"></div>
@@ -396,7 +489,7 @@ body{zoom:var(--z,1)}
 
     <!-- Horarios (UTP) -->
     <section id="t-horarios" class="hidden">
-      <div class="hola"><div><h1>Horarios y carga docente</h1><p>Importa el archivo de horarios (.xlsx, una hoja por docente). La plataforma reconoce las asignaturas y módulos con planilla y asocia a cada docente sus cursos.</p></div></div>
+      <div class="hola"><div><div class="mig">Panel UTP · Horarios</div><h1>Horarios y carga docente</h1><p>Importa el archivo de horarios (.xlsx, una hoja por docente). La plataforma reconoce las asignaturas y módulos con planilla y asocia a cada docente sus cursos.</p></div></div>
       <div class="panel" style="margin-bottom:18px">
         <h2>1 · Importar archivo de horarios</h2>
         <p class="nota" style="margin:6px 0 12px">En Google Drive: <b>Archivo → Descargar → Microsoft Excel (.xlsx)</b>. Luego elígelo aquí. No se guardan datos de estudiantes.</p>
@@ -431,7 +524,7 @@ body{zoom:var(--z,1)}
     </section>
     <!-- Avance (tablero UTP) -->
     <section id="t-avance" class="hidden">
-      <div class="hola"><div><h1>Historial de avance de las planificaciones</h1><p>Progreso por nivel, curso, asignatura y docente, con reportes mensual, por unidad y semestral.</p></div>
+      <div class="hola"><div><div class="mig">Panel UTP · Historial de avance</div><h1>Historial de avance de las planificaciones</h1><p>Progreso por nivel, curso, asignatura y docente, con reportes mensual, por unidad y semestral.</p></div>
         <div class="herr no-print"><button class="btn sec" id="a-recargar">Actualizar</button></div></div>
       <div class="filtros no-print">
         <label><span class="eti">Año</span><select id="a-anio"></select></label>
@@ -465,9 +558,11 @@ body{zoom:var(--z,1)}
     </section>
     <!-- Docentes -->
     <section id="t-docentes" class="hidden">
-      <div class="hola"><div><h1>Docentes y roles</h1><p>Agrega a los docentes con su correo @slepm.cl y una clave provisoria. Al primer ingreso, cada docente crea su propia contraseña.</p></div></div>
-      <div class="panel hidden" id="d-pend" style="margin-bottom:18px;border:2px solid #FFB001"></div>
-      <div class="dos" style="margin-bottom:18px">
+      <div class="hola"><div><div class="mig">Administración · Docentes</div><h1>Docentes y roles</h1><p>Gestión de cuentas institucionales del personal docente. Al primer ingreso, cada docente crea su propia contraseña.</p></div>
+        <div class="herr"><button class="btn sec" id="d-b-imp" type="button">Importar listado</button><button class="btn pri" id="d-b-add" type="button">Agregar docente</button></div></div>
+      <div class="kpis" id="d-kpis"></div>
+      <div class="hidden" id="d-pend"></div>
+      <div class="dos hidden" id="d-forms" style="margin-bottom:18px">
         <form class="panel" id="d-form">
           <h2>Agregar docente</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end">
@@ -485,7 +580,10 @@ body{zoom:var(--z,1)}
           <button class="btn sec" style="margin-top:12px" type="submit">Agregar lista</button>
         </form>
       </div>
-      <div class="scroll"><table class="tabla"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Asignaciones</th><th>Clave</th><th></th></tr></thead><tbody id="d-filas"></tbody></table></div>
+      <div class="panel" style="padding:0">
+        <div class="d-tabs"><div class="pest" role="tablist" id="d-filtro"></div><input id="d-buscar" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar docente"></div>
+        <div class="scroll"><table class="tabla"><thead><tr><th>Docente</th><th>Rol</th><th>Estado de la cuenta</th><th>Asignaturas / módulos <span id="d-anio"></span></th><th style="text-align:right">N.º</th><th></th></tr></thead><tbody id="d-filas"></tbody></table></div>
+        <div class="tp-pie" id="d-pie"></div></div>
     </section>
   </main>
 </div>
@@ -812,7 +910,7 @@ async function pintarInicio(){
   const items = misItems(), pend = items.filter(i => i.pct < 100).length;
   $("#hola").innerHTML = !items.length ? `Hola ${esc(n1)}, aún no tienes planillas asignadas para ${anio}.`
     : pend ? `Hola ${esc(n1)}, tienes <mark>${pend} planilla${pend > 1 ? "s" : ""}</mark> por avanzar.` : `Hola ${esc(n1)}, ¡tus planillas están al día!`;
-  const color = p => p >= 70 ? "#00B752" : p >= 35 ? "#0357DD" : p > 0 ? "#FF3500" : "#EDEBF4";
+  const color = p => p > 0 ? "#110833" : "#EDEBF4";
   $("#ini-lista").innerHTML = items.length ? items.map(i => `<div class="fila-p"><img src="${i.img}" alt="">
       <div><div class="tt">${esc(i.tit)}</div><div class="st">${esc(i.sub)}${i.pl ? " · editada " + esc(hace(i.pl.updated_at).toLowerCase()) : ""}</div></div>
       <div class="pb"><i><b style="width:${i.pct}%;background:${color(i.pct)}"></b></i><span>${i.pct}%</span></div>
@@ -1051,6 +1149,36 @@ function gruposDe(p){
   const items = CATALOGO.filter(c => c.nivel === p);
   return [{ titulo: p + " · Formación General · cursos A a E", color: { "1° Medio": "#0357DD", "2° Medio": "#00B752", "3° Medio": "#FFB001", "4° Medio": "#FF3500" }[p], cursos: LETRAS.map(l => p + " " + l), filas: items.map(c => ({ nombre: etiqueta(c), modulo: "", c })) }];
 }
+
+/* Panel UTP · especialidades: una especialidad a la vez, titular y reemplazo visibles */
+let tpSel = { id: null, n: 3 };
+function pintarTP(nombreDe, filtro){
+  const esp = CATALOGO.filter(c => c.nivel === "Especialidades TP");
+  if (!esp.some(c => c.id === tpSel.id)) tpSel.id = esp[0] && esp[0].id;
+  const conteo = c => { let t = 0, n = 0; c.cursos.forEach(cu => c.modulos.filter(m => nivelModulo(c, m) === +cu[0]).forEach(m => { t++; if (buscarAsig(c.id, m, cu)) n++; })); return n + "/" + t; };
+  const c = POR_ID[tpSel.id], curso = c.cursos.find(cu => cu.startsWith(tpSel.n + "°")) || c.cursos[0];
+  let mods = c.modulos.filter(m => nivelModulo(c, m) === +curso[0]);
+  if (filtro) mods = mods.filter(m => m.toLowerCase().includes(filtro) || asigDe(c.id, m, curso).some(a => nombreDe(a.docente_email).toLowerCase().includes(filtro)));
+  const horas = mods.reduce((t, m) => t + (+((buscarAsig(c.id, m, curso) || {}).horas_semana) || 0), 0);
+  const conResp = c.modulos.filter(m => nivelModulo(c, m) === +curso[0] && buscarAsig(c.id, m, curso)).length;
+  const opt = (sel, excluir) => `<option value="">${sel ? "— Quitar —" : "— Asignar —"}</option>` + docentes.filter(d => !excluir.includes(d.email) || d.email === sel).map(d => `<option value="${esc(d.email)}" ${d.email === sel ? "selected" : ""}>${esc(d.nombre || d.email)}</option>`).join("");
+  const plan = e => { const a = avance.find(x => x.email === e && x.planilla === c.id && x.curso === curso); return a ? `<span class="est-a">Iniciada · ${esc(hace(a.updated_at).toLowerCase())}</span>` : `<span style="color:var(--texto3)">Sin iniciar</span>`; };
+  $("#u-grupos").innerHTML = `<div class="tp-wrap"><div class="tp-lado" role="list">${esp.map(e => `<button role="listitem" aria-pressed="${e.id === tpSel.id}" data-id="${e.id}"><img src="${ISO[e.id] || ISO.liceo}" alt=""><span>${esc(etiqueta(e))}</span><small>${conteo(e)}</small></button>`).join("")}</div>
+    <div class="tp-main"><div class="tp-cab"><div><h2>${esc(etiqueta(c))} — ${esc(curso)}</h2><p>${mods.length} módulos${horas ? " · " + horas + " horas pedagógicas semanales" : ""} · ${conResp} con responsable</p></div>
+      <div class="seg2">${c.cursos.map(cu => `<button aria-pressed="${cu === curso}" data-n="${cu[0]}">${esc(cu)}</button>`).join("")}</div></div>
+      <div class="scroll"><table class="tp-t"><thead><tr><th>Cód.</th><th>Módulo</th><th>Titular</th><th>Reemplazo / co-docente</th><th style="text-align:right">Hrs/sem</th><th>Planilla</th></tr></thead><tbody>
+      ${mods.map(m => { const A = asigDe(c.id, m, curso), tit = A.find(a => a.tipo !== "reemplazo"), otros = A.filter(a => a !== tit), mails = A.map(a => a.docente_email);
+        return `<tr><td class="cod">${esc(m.split(" · ")[0])}</td><td>${esc(m.split(" · ").slice(1).join(" · "))}</td>
+          <td><select class="tp-sel" aria-label="Titular de ${esc(m)}" data-id="${c.id}" data-mod="${esc(m)}" data-curso="${esc(curso)}" data-tipo="titular">${opt(tit && tit.docente_email, mails)}</select></td>
+          <td>${otros.map(o => `<div class="resp"><select class="tp-sel" aria-label="Reemplazo de ${esc(m)}" data-id="${c.id}" data-mod="${esc(m)}" data-curso="${esc(curso)}" data-tipo="reemplazo" data-prev="${esc(o.docente_email)}">${opt(o.docente_email, mails)}</select><span class="sello-t r">${o.tipo === "reemplazo" ? "Reemplazo" : "Co-docente"}</span></div>`).join("")}
+            <select class="tp-sel" aria-label="Agregar reemplazo en ${esc(m)}" data-id="${c.id}" data-mod="${esc(m)}" data-curso="${esc(curso)}" data-tipo="reemplazo" style="${otros.length ? "margin-top:4px" : ""}"><option value="">+ Agregar reemplazo</option>${docentes.filter(d => !mails.includes(d.email)).map(d => `<option value="${esc(d.email)}">${esc(d.nombre || d.email)}</option>`).join("")}</select></td>
+          <td style="text-align:right;font-variant-numeric:tabular-nums">${tit && tit.horas_semana ? +tit.horas_semana : "—"}</td>
+          <td>${tit ? plan(tit.docente_email) : "—"}</td></tr>`; }).join("") || `<tr><td colspan="6"><div class="vacio" style="margin:10px 0">Sin resultados.</div></td></tr>`}
+      </tbody></table></div><div class="tp-pie">Horas según el horario ${anio} importado por UTP. El titular es quien planifica; el reemplazo también puede abrir la planilla.</div></div></div>`;
+  $$(".tp-lado button").forEach(b => b.onclick = () => { tpSel.id = b.dataset.id; pintarUTP(); });
+  $$(".seg2 button").forEach(b => b.onclick = () => { tpSel.n = +b.dataset.n; pintarUTP(); });
+  $$(".tp-sel").forEach(sl => sl.onchange = () => asignar(sl));
+}
 function nivelModulo(c, m){ return (c && c.modniv && c.modniv[m]) || 3; }
 function pintarUTP(){
   const pests = [...NIVELES, "Especialidades TP"];
@@ -1065,6 +1193,7 @@ function pintarUTP(){
   const filtro = $("#u-buscar").value.trim().toLowerCase();
   const opts = `<option value="">— Sin asignar —</option>` + docentes.map(d => `<option value="${esc(d.email)}">${esc(d.nombre || d.email)}</option>`).join("");
   const nombreDe = e => { const d = docentes.find(x => x.email === e); return d ? (d.nombre || e) : e; };
+  if (pestUTP === "Especialidades TP") { pintarTP(nombreDe, filtro); pintarSeguimiento(); return; }
   $("#u-grupos").innerHTML = gruposDe(pestUTP).map((g, gi) => {
     const filas = g.filas.filter(f => !filtro || f.nombre.toLowerCase().includes(filtro) || g.cursos.some(cu => { const a = buscarAsig((f.c || g.c).id, f.modulo, cu); return a && (nombreDe(a.docente_email).toLowerCase().includes(filtro) || a.docente_email.includes(filtro)); }));
     if (!filas.length) return "";
@@ -1073,25 +1202,27 @@ function pintarUTP(){
       <table class="mat"><thead><tr><th>${g.c ? "Módulo" : "Asignatura"}</th>${g.cursos.map(cu => `<th>${esc(cu.replace(" Medio",""))}</th>`).join("")}</tr></thead><tbody>
       ${filas.map(f => `<tr><td>${esc(f.nombre)}</td>${g.cursos.map(cu => { const c = f.c || g.c, a = buscarAsig(c.id, f.modulo, cu);
           const otros = todasAsig.filter(x => x.planilla === c.id && x.modulo === (f.modulo || "") && x.curso === cu).length - 1;
-          return `<td${otros > 0 ? ` title="También: ${esc(todasAsig.filter(x => x.planilla === c.id && x.modulo === (f.modulo || "") && x.curso === cu).slice(1).map(x => nombreDe(x.docente_email)).join(", "))}"` : ""}><select aria-label="Docente de ${esc(f.nombre)} en ${esc(cu)}" data-id="${esc(c.id)}" data-mod="${esc(f.modulo)}" data-curso="${esc(cu)}" class="${a?"":"libre"}">${opts.replace(`value="${esc(a ? a.docente_email : "")}"`, `value="${esc(a ? a.docente_email : "")}" selected`)}${a && !docentes.some(d => d.email === a.docente_email) ? `<option selected value="${esc(a.docente_email)}">${esc(a.docente_email)}</option>` : ""}</select>${otros > 0 ? `<span class="nota" style="display:block;font-size:11.5px">+${otros} docente${otros > 1 ? "s" : ""}</span>` : ""}</td>`; }).join("")}</tr>`).join("")}
+          return `<td${otros > 0 ? ` title="También: ${esc(todasAsig.filter(x => x.planilla === c.id && x.modulo === (f.modulo || "") && x.curso === cu).slice(1).map(x => nombreDe(x.docente_email)).join(", "))}"` : ""}><select aria-label="Docente de ${esc(f.nombre)} en ${esc(cu)}" data-id="${esc(c.id)}" data-mod="${esc(f.modulo)}" data-curso="${esc(cu)}" class="${a?"":"libre"}">${opts.replace(`value="${esc(a ? a.docente_email : "")}"`, `value="${esc(a ? a.docente_email : "")}" selected`)}${a && !docentes.some(d => d.email === a.docente_email) ? `<option selected value="${esc(a.docente_email)}">${esc(a.docente_email)}</option>` : ""}</select>${otros > 0 ? `<span class="co">${asigDe(c.id, f.modulo, cu).slice(1).map(x => (x.tipo === "reemplazo" ? "Reemplazo: " : "También: ") + esc(nombreDe(x.docente_email))).join("<br>")}</span>` : ""}</td>`; }).join("")}</tr>`).join("")}
       </tbody></table></section>`;
   }).join("") || `<div class="vacio">Sin resultados para «${esc(filtro)}».</div>`;
   $$("#u-grupos select").forEach(s => s.onchange = () => asignar(s));
   pintarSeguimiento();
 }
-function buscarAsig(id, modulo, curso){ return todasAsig.find(a => a.planilla === id && a.modulo === (modulo || "") && a.curso === curso); }
+function asigDe(id, modulo, curso){ return todasAsig.filter(a => a.planilla === id && a.modulo === (modulo || "") && a.curso === curso).sort((x, y) => (x.tipo === "reemplazo") - (y.tipo === "reemplazo")); }
+function buscarAsig(id, modulo, curso){ return asigDe(id, modulo, curso)[0]; }
 $("#u-buscar").oninput = () => pintarUTP();
 async function asignar(s){
   const c = POR_ID[s.dataset.id], modulo = s.dataset.mod || "", curso = s.dataset.curso, email = s.value;
   s.classList.add("guardando"); s.disabled = true;
   let r;
-  r = await sb.from("asignaciones").delete().eq("anio", anio).eq("planilla", c.id).eq("modulo", modulo).eq("curso", curso);
-  if (!r.error && email) r = await sb.from("asignaciones").insert({ anio, planilla: c.id, asignatura: c.asignatura, modulo, nivel: curso.replace(/\s+[A-E]$/, ""), curso, docente_email: email });
+  const tipo = s.dataset.tipo || "titular", previo = s.dataset.prev || "";
+  if (tipo === "titular") r = await sb.from("asignaciones").delete().eq("anio", anio).eq("planilla", c.id).eq("modulo", modulo).eq("curso", curso).eq("tipo", "titular");
+  else r = previo ? await sb.from("asignaciones").delete().eq("anio", anio).eq("planilla", c.id).eq("modulo", modulo).eq("curso", curso).eq("docente_email", previo).eq("tipo", "reemplazo") : { error: null };
+  if (!r.error && email) r = await sb.from("asignaciones").upsert({ anio, planilla: c.id, asignatura: c.asignatura, modulo, nivel: curso.replace(/\s+[A-E]$/, ""), curso, docente_email: email, tipo }, { onConflict: "anio,planilla,modulo,curso,docente_email" });
   s.disabled = false; s.classList.remove("guardando");
   if (r.error) { toast("No se guardó la asignación: " + r.error.message, true); return cargarUTP(); }
-  todasAsig = todasAsig.filter(a => !(a.planilla === c.id && a.modulo === modulo && a.curso === curso));
-  if (email) todasAsig.push({ anio, planilla: c.id, modulo, curso, docente_email: email });
-  s.classList.toggle("libre", !email);
+  todasAsig = todasAsig.filter(a => !(a.planilla === c.id && a.modulo === modulo && a.curso === curso && (tipo === "titular" ? a.tipo !== "reemplazo" : a.docente_email === previo && a.tipo === "reemplazo")));
+  if (email) todasAsig.push({ anio, planilla: c.id, modulo, curso, docente_email: email, tipo });
   toast(email ? "Asignado: " + (modulo || etiqueta(c)) + " · " + curso : "Quitada la asignación de " + curso);
   if (user && email === user.email.toLowerCase()) cargarMias();
   const y = scrollY; pintarUTP(); scrollTo(0, y);
@@ -1480,19 +1611,16 @@ $("#a-csv").onclick = () => {
 };
 
 
-/* Docentes registrados (por ejemplo, desde el horario) que aún no tienen cuenta para ingresar */
-async function pintarPendientes(){
-  const el = $("#d-pend"); if (!el) return;
-  const r = await sb.rpc("perfiles_sin_cuenta");
-  const lista = (r.data || []).filter(p => /@slepm\.cl$/.test(p.email) && !/\.lbplcm@/.test(p.email));
-  if (r.error || !lista.length) { el.classList.add("hidden"); return; }
-  el.classList.remove("hidden");
-  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div><h2 style="margin:0">${lista.length} docente${lista.length > 1 ? "s" : ""} sin cuenta activa</h2>
-    <p class="nota" style="margin:6px 0 0">Ya tienen sus asignaturas y horario asociados. Al activar, cada uno podrá ingresar con su correo y la clave provisoria, y luego creará la suya.</p></div>
-    <div class="herr"><label class="nota" style="display:flex;align-items:center;gap:6px">Clave provisoria <input id="d-pend-clave" value="LBPLCM2026" style="width:130px;padding:8px;border:1.5px solid var(--linea2);border-radius:9px"></label>
-    <button class="btn pri" id="d-pend-btn">Activar cuentas</button></div></div>
-    <details style="margin-top:10px"><summary class="nota" style="cursor:pointer">Ver lista</summary><p class="nota" style="margin-top:6px">${lista.map(p => esc((p.nombre || "") + " · " + p.email)).join("<br>")}</p></details>`;
+/* Docentes registrados que aún no tienen cuenta para ingresar */
+let sinCuenta = new Set(), dFiltro = "todos";
+async function pintarPendientes(lista){
+  const el = $("#d-pend");
+  if (!lista.length) { el.classList.add("hidden"); return; }
+  el.className = "aviso-f";
+  el.innerHTML = `<div style="flex:1;min-width:260px"><b>${lista.length} cuenta${lista.length > 1 ? "s" : ""} pendiente${lista.length > 1 ? "s" : ""} de activación.</b> El personal ya cuenta con asignaturas y horario asociados; al activarlas podrá ingresar con la clave provisoria institucional.</div>
+    <label class="nota" style="display:flex;align-items:center;gap:6px">Clave provisoria <input id="d-pend-clave" value="LBPLCM2026" style="width:120px;padding:7px 9px;border:1px solid #D5D6DE;border-radius:6px"></label>
+    <button class="btn sec" id="d-pend-ver" type="button">Revisar listado</button><button class="btn pri" id="d-pend-btn" type="button">Activar cuentas</button>`;
+  $("#d-pend-ver").onclick = () => { dFiltro = "pend"; pintarTablaDocentes(); $("#d-filas").scrollIntoView({ behavior: "smooth", block: "start" }); };
   $("#d-pend-btn").onclick = async () => {
     const clave = $("#d-pend-clave").value.trim(); if (clave.length < 8) return toast("La clave provisoria debe tener al menos 8 caracteres.", true);
     if (!confirm("Se activarán " + lista.length + " cuentas con la clave «" + clave + "». ¿Continuar?")) return;
@@ -1503,34 +1631,65 @@ async function pintarPendientes(){
     cargarDocentes();
   };
 }
-
 /* ───────── Docentes ───────── */
+$("#d-buscar").oninput = () => pintarTablaDocentes();
+$("#d-b-add").onclick = () => { $("#d-forms").classList.remove("hidden"); $("#d-mail").focus(); };
+$("#d-b-imp").onclick = () => { $("#d-forms").classList.remove("hidden"); $("#d-lista").focus(); };
+let dCuenta = {}, dAsig = {};
 async function cargarDocentes(){
-  pintarPendientes();
-  const [d, a] = await Promise.all([sb.from("perfiles").select("*").order("rol").order("nombre"), sb.from("asignaciones").select("docente_email").eq("anio", anio)]);
+  const [d, a, sc] = await Promise.all([sb.from("perfiles").select("*").order("nombre"), sb.from("asignaciones").select("docente_email,planilla,modulo").eq("anio", anio), sb.rpc("perfiles_sin_cuenta")]);
   if (d.error) { toast("No se pudo cargar la lista de docentes.", true); return; }
   docentes = d.data || [];
-  const cuenta = {}; (a.data || []).forEach(x => cuenta[x.docente_email] = (cuenta[x.docente_email] || 0) + 1);
-  const rolSel = p => {
-    const puede = esAdmin() || p.rol === "docente";
-    return `<select data-mail="${esc(p.email)}" class="d-rol" ${puede && p.email !== user.email.toLowerCase() ? "" : "disabled"} aria-label="Rol de ${esc(p.nombre || p.email)}" style="padding:8px;border-radius:8px;border:1.5px solid rgba(17,8,51,.2)">
-      ${[["docente","Docente"],["utp","UTP"],["admin","Administrador"]].map(([v, t]) => `<option value="${v}" ${p.rol===v?"selected":""} ${!esAdmin() && v!=="docente" && p.rol!==v ? "disabled" : ""}>${t}</option>`).join("")}</select>`;
-  };
-  $("#d-filas").innerHTML = docentes.map(p => `<tr><td><b>${esc(p.nombre || "—")}</b></td><td>${esc(p.email)}</td><td>${rolSel(p)}</td><td>${cuenta[p.email] || 0} en ${anio}</td>
-    <td>${p.email !== user.email.toLowerCase() && (esAdmin() || p.rol !== "admin") ? `<button class="btn sec sm d-reset" data-mail="${esc(p.email)}">Restablecer clave</button>` : ""}</td>
-    <td>${esAdmin() && p.email !== user.email.toLowerCase() ? `<button class="linkbtn d-del" data-mail="${esc(p.email)}">Quitar</button>` : ""}</td></tr>`).join("");
-  $$(".d-rol").forEach(s => s.onchange = async () => { const r = await sb.from("perfiles").update({ rol: s.value }).eq("email", s.dataset.mail); toast(r.error ? "No se cambió el rol: " + r.error.message : "Rol actualizado.", !!r.error); cargarDocentes(); });
+  const pend = (sc.data || []).filter(p => !/\.lbplcm@/.test(p.email));
+  sinCuenta = new Set((sc.data || []).map(p => p.email));
+  dCuenta = {}; dAsig = {};
+  (a.data || []).forEach(x => { dCuenta[x.docente_email] = (dCuenta[x.docente_email] || 0) + 1; const c = POR_ID[x.planilla]; if (c) (dAsig[x.docente_email] = dAsig[x.docente_email] || new Set()).add(etiqueta(c)); });
+  const activos = docentes.filter(p => !sinCuenta.has(p.email)).length, gest = docentes.filter(p => p.rol !== "docente").length;
+  $("#d-kpis").innerHTML = [["Personal registrado", docentes.length, "#1B1838"], ["Cuentas activas", activos, "#1E8E4E"], ["Pendientes de activación", docentes.length - activos, "#8A6A10"], ["UTP y administración", gest, "#1B1838"]]
+    .map(k => `<div class="kpi"><b style="color:${k[2]}">${k[1]}</b><span>${k[0]}</span></div>`).join("");
+  $("#d-anio").textContent = anio;
+  pintarPendientes(pend);
+  pintarTablaDocentes();
+}
+function pintarTablaDocentes(){
+  const yo = user.email.toLowerCase(), q = norm($("#d-buscar").value || "");
+  const F = [["todos","Todos", () => true], ["pend","Pendientes", p => sinCuenta.has(p.email)], ["act","Activas", p => !sinCuenta.has(p.email)], ["gest","UTP / Administración", p => p.rol !== "docente"]];
+  $("#d-filtro").innerHTML = F.map(([k, t, f]) => `<button role="tab" aria-selected="${k === dFiltro}" data-k="${k}">${t} (${docentes.filter(f).length})</button>`).join("");
+  $$("#d-filtro button").forEach(b => b.onclick = () => { dFiltro = b.dataset.k; pintarTablaDocentes(); });
+  const fil = F.find(x => x[0] === dFiltro)[2];
+  const lista = docentes.filter(fil).filter(p => !q || norm(p.nombre || "").includes(q) || p.email.includes(q));
+  const rolTxt = { docente: "Docente", utp: "UTP", admin: "Administrador" };
+  const ini = n => (n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  $("#d-filas").innerHTML = lista.length ? lista.map(p => {
+    const puedeRol = (esAdmin() || p.rol === "docente") && p.email !== yo, puedeClave = p.email !== yo && (esAdmin() || p.rol !== "admin"), puedeQuitar = esAdmin() && p.email !== yo;
+    const asg = dAsig[p.email] ? [...dAsig[p.email]] : [];
+    return `<tr><td><div style="display:flex;align-items:center;gap:12px"><span class="ini2">${esc(ini(p.nombre || p.email))}</span><div><div style="font-weight:600">${esc(p.nombre || "—")}</div><div style="font-size:13px;color:var(--texto3)">${esc(p.email)}</div></div></div></td>
+      <td>${rolTxt[p.rol] || p.rol}</td>
+      <td>${sinCuenta.has(p.email) ? '<span class="est-p">Pendiente de activación</span>' : '<span class="est-a">Activa</span>'}</td>
+      <td style="color:#3D3A55;max-width:340px">${asg.length ? esc(asg.slice(0, 3).join(" · ")) + (asg.length > 3 ? " y " + (asg.length - 3) + " más" : "") : "—"}</td>
+      <td style="text-align:right;font-variant-numeric:tabular-nums">${dCuenta[p.email] || 0}</td>
+      <td style="text-align:right">${puedeRol || puedeClave || puedeQuitar ? `<details class="menu"><summary class="btn sec sm">Gestionar</summary><div class="mi">
+        ${puedeRol ? [["docente","Docente"],["utp","UTP"],["admin","Administrador"]].filter(([v]) => v !== p.rol && (esAdmin() || v === "docente")).map(([v, t]) => `<button class="d-rol" data-mail="${esc(p.email)}" data-rol="${v}">Cambiar rol a ${t}</button>`).join("") : ""}
+        ${puedeClave ? `<button class="d-reset" data-mail="${esc(p.email)}">${sinCuenta.has(p.email) ? "Activar con clave provisoria" : "Restablecer clave"}</button>` : ""}
+        ${puedeQuitar ? `<button class="d-del peligro" data-mail="${esc(p.email)}">Quitar del sistema</button>` : ""}</div></details>` : ""}</td></tr>`;
+  }).join("") : `<tr><td colspan="6"><div class="vacio" style="margin:10px 0">Sin resultados.</div></td></tr>`;
+  $("#d-pie").textContent = "Mostrando " + lista.length + " de " + docentes.length;
+  $$("#d-filas .menu").forEach(m => m.addEventListener("toggle", () => { if (m.open) $$("#d-filas .menu").forEach(o => { if (o !== m) o.open = false; }); }));
+  $$(".d-rol").forEach(b => b.onclick = async () => { const r = await sb.from("perfiles").update({ rol: b.dataset.rol }).eq("email", b.dataset.mail); toast(r.error ? "No se cambió el rol: " + r.error.message : "Rol actualizado.", !!r.error); cargarDocentes(); });
   $$(".d-reset").forEach(b => b.onclick = async () => {
-    const clave = ($("#d-clave").value || CLAVE_PROVISORIA).trim();
-    if (!confirm("¿Restablecer la clave de " + b.dataset.mail + "?\nQuedará con la clave provisoria «" + clave + "» y deberá crear una nueva al entrar.")) return;
-    b.disabled = true; const r = await cuentas("restablecer", [{ email: b.dataset.mail, clave }]); b.disabled = false;
-    if (r) toast(r[0].ok ? "Clave restablecida. Entrega a " + b.dataset.mail + " la clave «" + clave + "»." : "No se pudo: " + r[0].error, !r[0].ok);
+    const clave = ($("#d-clave").value || CLAVE_PROVISORIA).trim(), nueva = sinCuenta.has(b.dataset.mail);
+    if (!confirm((nueva ? "¿Activar la cuenta de " : "¿Restablecer la clave de ") + b.dataset.mail + "?\nQuedará con la clave provisoria «" + clave + "» y deberá crear una nueva al entrar.")) return;
+    const p = docentes.find(x => x.email === b.dataset.mail) || {};
+    const r = await cuentas(nueva ? "crear" : "restablecer", [{ email: b.dataset.mail, nombre: p.nombre, rol: p.rol || "docente", clave }]);
+    if (r) toast(r[0].ok ? "Listo. Entrega a " + b.dataset.mail + " la clave «" + clave + "»." : "No se pudo: " + r[0].error, !r[0].ok);
+    cargarDocentes();
   });
   $$(".d-del").forEach(b => b.onclick = async () => {
-    if (!confirm("¿Quitar a " + b.dataset.mail + "?\nTambién se borran sus asignaciones. Sus planillas guardadas no se borran.")) return;
+    if (!confirm("¿Quitar a " + b.dataset.mail + " del sistema?\nTambién se borran sus asignaciones. Sus planillas guardadas no se borran.")) return;
     const r = await sb.from("perfiles").delete().eq("email", b.dataset.mail); toast(r.error ? "No se pudo quitar: " + r.error.message : "Docente quitado.", !!r.error); cargarDocentes();
   });
 }
+document.addEventListener("click", e => { if (!e.target.closest(".menu")) $$(".menu[open]").forEach(m => m.open = false); });
 async function cuentas(accion, docentes){
   const { data, error } = await sb.functions.invoke("admin-docentes", { body: { accion, docentes } });
   if (error) {

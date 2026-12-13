@@ -156,3 +156,9 @@ create policy "ver horario propio o utp" on public.horarios for select to authen
 create policy "utp crea horarios" on public.horarios for insert to authenticated with check ((select privado.es_utp()));
 create policy "utp edita horarios" on public.horarios for update to authenticated using ((select privado.es_utp())) with check ((select privado.es_utp()));
 create policy "utp borra horarios" on public.horarios for delete to authenticated using ((select privado.es_utp()));
+
+-- ═══ Titular / reemplazo (dic 2026) ═══
+alter table public.asignaciones add column if not exists tipo text not null default 'titular' check (tipo in ('titular','reemplazo'));
+create or replace function public.perfiles_sin_cuenta() returns table(email text, nombre text) language sql stable security definer set search_path = '' as $$
+  select p.email, p.nombre from public.perfiles p where (select privado.es_utp()) and not exists (select 1 from auth.users u where lower(u.email) = lower(p.email)) order by p.nombre; $$;
+revoke all on function public.perfiles_sin_cuenta() from public, anon; grant execute on function public.perfiles_sin_cuenta() to authenticated;
