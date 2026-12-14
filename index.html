@@ -342,6 +342,56 @@ main{padding-top:28px}
 .tp-t select{border:1px solid #D5D6DE;border-radius:6px;padding:6px 8px;font-size:13.5px;max-width:220px}
 .tp-pie{padding:12px 18px;border-top:1px solid #EEEFF3;font-size:13px;color:var(--texto3)}
 @media (max-width:900px){.tp-wrap{grid-template-columns:1fr}}
+/* ═════ Historial de avance · panel analítico ═════ */
+.av-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:-4px 0 16px;font-size:14px;color:var(--texto2)}
+.av-chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer}.av-chk input{width:16px;height:16px;accent-color:var(--noche)}
+.av-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.av-k{background:#fff;border:1px solid var(--borde);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.av-k .t{font:600 11px Montserrat,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--texto3)}
+.av-k .f{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.av-k b{display:block;font:700 28px Montserrat,system-ui,sans-serif;color:#1B1838;line-height:1.15}
+.av-k small{display:block;font-size:13.5px;font-weight:600;margin-top:2px}
+.av-k svg{flex:none}
+.av-k .lnk{background:none;border:0;padding:0;color:var(--azul);font-weight:700;font-size:13.5px;cursor:pointer;text-align:left;align-self:flex-start}
+.av-mini{height:6px;border-radius:3px;background:#EEEFF3;overflow:hidden;margin-top:4px}.av-mini i{display:block;height:100%;background:#00B752;border-radius:3px}
+.av-dos{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:16px;margin-bottom:16px}
+.av-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.av-sub{color:var(--texto2);font-size:14px;margin-top:2px}
+.av-ley{display:flex;gap:14px;font-size:13px;color:var(--texto2)}.av-ley span{display:inline-flex;align-items:center;gap:6px}
+.av-ley i{display:inline-block;width:16px;border-top:3px solid var(--noche)}.av-ley i.l-e{border-top:2px dashed #8E8CA3}
+#a-graf svg{width:100%;height:auto;display:block}
+.av-dona{display:flex;align-items:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.av-leg{flex:1;min-width:170px}.av-leg div{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EEEFF3;font-size:14.5px}
+.av-leg i{width:10px;height:10px;border-radius:2px;flex:none}.av-leg span{flex:1}.av-leg em{font-style:normal;color:var(--texto3);width:42px;text-align:right}
+.av-det{padding:0;margin-bottom:18px;overflow:hidden}
+.av-h2{padding:14px 20px;margin:0;align-items:center;border-bottom:1px solid var(--borde)}
+.av-h-i{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.av-seg{display:inline-flex;background:#F0F1F5;border-radius:6px;padding:3px}
+.av-seg button{border:0;background:none;padding:6px 12px;border-radius:4px;font:600 13px Montserrat,system-ui,sans-serif;color:var(--texto2);cursor:pointer}
+.av-seg button[aria-selected=true]{background:#fff;color:var(--noche);box-shadow:0 1px 2px rgba(17,8,51,.12)}
+.av-det .herr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.av-det .herr select{padding:8px 10px;font-size:14px;background:#fff}
+.av-det .herr a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.av-t td{white-space:nowrap}
+.av-t .nm{display:flex;align-items:center;gap:10px;font-weight:600}
+.av-t .sub{color:var(--texto2);white-space:normal}
+.av-bar{display:flex;align-items:center;gap:10px;min-width:210px}
+.av-bar .b{position:relative;flex:1;height:6px;border-radius:3px;background:#EEEFF3}
+.av-bar .b i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.av-bar .b u{position:absolute;top:-4px;width:2px;height:14px;background:var(--noche)}
+.av-bar b{width:42px;text-align:right;font-weight:700}
+.av-est{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.av-est::before{content:"";width:6px;height:6px;border-radius:50%}
+.av-est.ok{background:#E3F6EC;color:#0B6B35}.av-est.ok::before{background:#00B752}
+.av-est.lev{background:#FFF3D6;color:#7A5200}.av-est.lev::before{background:#FFB001}
+.av-est.atr{background:#FFE7E0;color:#B32700}.av-est.atr::before{background:#FF3500}
+.av-est.sin{background:#EEEFF3;color:#4E4C63}.av-est.sin::before{background:#8E8CA3}
+.av-est.nd{background:#F5F6F8;color:#6B6980}.av-est.nd::before{background:#D5D6DE}
+.av-t .ver{color:var(--violeta);font-weight:700;background:none;border:0;cursor:pointer;font-size:14.5px;text-decoration:none}
+.av-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;color:var(--texto2);font-size:14px;border-top:1px solid var(--borde)}
+@media (max-width:1000px){.av-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.av-dos{grid-template-columns:1fr}}
+@media (max-width:560px){.av-kpis{grid-template-columns:1fr}}
+@media print{#t-avance .av-det{overflow:visible}.av-t td{white-space:normal}.av-dos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -524,8 +574,8 @@ main{padding-top:28px}
     </section>
     <!-- Avance (tablero UTP) -->
     <section id="t-avance" class="hidden">
-      <div class="hola"><div><div class="mig">Panel UTP · Historial de avance</div><h1>Historial de avance de las planificaciones</h1><p>Progreso por nivel, curso, asignatura y docente, con reportes mensual, por unidad y semestral.</p></div>
-        <div class="herr no-print"><button class="btn sec" id="a-recargar">Actualizar</button></div></div>
+      <div class="hola"><div><div class="mig">Gestión UTP · Historial de avance</div><h1>Historial de avance</h1><p>Seguimiento de la cobertura curricular según la fecha de cada sesión y el calendario escolar <span id="a-anio-t"></span>.</p></div>
+        <div class="herr no-print"><button class="btn sec" id="a-recargar">Actualizar</button><button class="btn sec" id="a-csv-top">Exportar Excel</button><button class="btn pri" id="a-imp-top">Informe PDF</button></div></div>
       <div class="filtros no-print">
         <label><span class="eti">Año</span><select id="a-anio"></select></label>
         <label><span class="eti">Período</span><select id="a-per"></select></label>
@@ -534,17 +584,21 @@ main{padding-top:28px}
         <label><span class="eti">Asignatura</span><select id="a-asi"></select></label>
         <label><span class="eti">Docente</span><select id="a-doc"></select></label>
       </div>
-      <div class="kpis" id="a-kpis"></div>
-      <div class="panel" style="margin-bottom:18px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-          <h2>Progreso por <span id="a-por-t">nivel</span></h2>
-          <div class="pest no-print" role="tablist" id="a-por" style="margin:0"></div>
-        </div>
-        <div id="a-barras"></div>
+      <div class="av-meta no-print"><label class="av-chk"><input type="checkbox" id="a-excl" checked> Excluir cuentas de administración (Dirección y UTP)</label><span id="a-act"></span></div>
+      <div class="av-kpis" id="a-kpis"></div>
+      <div class="av-dos">
+        <div class="panel"><div class="av-h"><div><h2>Avance acumulado del liceo</h2><p class="av-sub">Planificación de las sesiones según su fecha, de marzo a diciembre</p></div><div class="av-ley"><span><i></i>Real</span><span><i class="l-e"></i>Esperado</span></div></div><div id="a-graf"></div></div>
+        <div class="panel"><h2>Estado de las planillas</h2><p class="av-sub" id="a-dona-sub"></p><div id="a-dona"></div></div>
+      </div>
+      <div class="panel av-det">
+        <div class="av-h av-h2"><div class="av-h-i"><h2>Detalle por <span id="a-por-t">docente</span></h2><div class="av-seg no-print" role="tablist" aria-label="Agrupar por" id="a-por"></div></div>
+          <div class="herr no-print"><select id="a-est" aria-label="Estado"><option value="">Todos los estados</option><option value="atr">Atrasado</option><option value="lev">Leve atraso</option><option value="ok">Al día</option><option value="sin">Sin iniciar</option></select><select id="a-ord" aria-label="Ordenar"><option value="brecha">Ordenar: mayor brecha</option><option value="avance">Ordenar: menor avance</option><option value="nombre">Ordenar: nombre (A–Z)</option></select><a class="btn sec" id="a-recordar" style="display:none">Recordar a atrasados</a></div></div>
+        <div class="scroll"><table class="tabla av-t" id="a-tabla"></table></div>
+        <div class="av-pie"><span id="a-pie"></span><button class="btn sec no-print" id="a-mas" style="display:none">Ver más</button></div>
       </div>
       <div class="panel" style="margin-bottom:18px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-          <h2>Reportes</h2>
+          <h2>Reportes detallados</h2>
           <div class="herr no-print">
             <select id="a-rep-tipo" aria-label="Tipo de reporte"><option value="mensual">Reporte mensual</option><option value="unidad">Reporte por unidad</option><option value="semestral">Reporte semestral</option></select>
             <button class="btn sec" id="a-csv">Descargar Excel (CSV)</button>
@@ -554,7 +608,7 @@ main{padding-top:28px}
         <p class="nota" id="a-rep-nota"></p>
         <div class="scroll" id="a-rep"></div>
       </div>
-      <div class="panel nota no-print"><b class="mont">Cómo se calcula el avance:</b> cada sesión de la planilla suma 25 % por cada uno de estos cuatro elementos: fecha asignada, actividades u OA, estrategias e instrumentos de evaluación. Una sesión con los cuatro está «completa». El avance de una planilla es el promedio de sus sesiones. Primer semestre: marzo a julio; segundo semestre: agosto a diciembre. Los reportes por mes y semestre consideran las sesiones que tienen fecha.</div>
+      <div class="panel nota no-print"><b class="mont">Cómo se calcula:</b> cada sesión suma 25 % por cada uno de estos cuatro elementos: fecha asignada, actividades u OA, estrategias e instrumentos de evaluación; el <b>avance real</b> de una planilla es el promedio de sus sesiones. El <b>esperado</b> es la proporción de sesiones cuya fecha ya pasó (si la planilla aún no tiene fechas, se usa lo transcurrido del período). La <b>brecha</b> es real − esperado: <b>al día</b> hasta −5 pts, <b>leve atraso</b> hasta −20 pts y <b>atrasado</b> bajo −20 pts. Los promedios del liceo, curso, asignatura y nivel dan el mismo peso a cada planilla asignada; las que no tienen sesiones cuentan como «sin iniciar». Primer semestre: marzo a julio; segundo semestre: agosto a diciembre.</div>
     </section>
     <!-- Docentes -->
     <section id="t-docentes" class="hidden">
@@ -1478,7 +1532,7 @@ async function pintarMiHorario(){
 
 /* ───────── Avance (tablero UTP) ───────── */
 const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-let avItems = [], avPor = "nivel";
+let avItems = [], avPor = "docente", avEst = "", avOrd = "brecha", avLim = 20, avActual = null;
 const colorPc = p => p >= 70 ? "#00B752" : p >= 35 ? "#0357DD" : "#FF3500";
 const pctS = s => ((s.fecha ? 1 : 0) + (s.con_contenido ? 1 : 0) + (s.con_estrategia ? 1 : 0) + (s.con_instrumento ? 1 : 0)) / 4;
 function unidadDe(c, s){
@@ -1527,6 +1581,7 @@ async function cargarAvance(){
   const pv = $("#a-per").value || "anio";
   $("#a-per").innerHTML = `<option value="anio">Todo el año</option><option value="s1">1.er semestre (mar–jul)</option><option value="s2">2.º semestre (ago–dic)</option>` + MESES.map((m, i) => `<option value="m${i+1}">${m}</option>`).join("");
   $("#a-per").value = pv;
+  avActual = new Date(); $("#a-anio-t").textContent = anio;
   pintarAvance();
 }
 function enPeriodo(s, per){
@@ -1538,7 +1593,8 @@ function enPeriodo(s, per){
 }
 function filtrados(){
   const f = { niv: $("#a-niv").value, cur: $("#a-cur").value, asi: $("#a-asi").value, doc: $("#a-doc").value };
-  return avItems.filter(i => (!f.niv || i.nivel === f.niv) && (!f.cur || i.curso === f.cur) && (!f.asi || i.asignatura === f.asi) && (!f.doc || i.email === f.doc));
+  const excl = $("#a-excl") && $("#a-excl").checked;
+  return avItems.filter(i => !(excl && esCuentaAdmin(i)) && (!f.niv || i.nivel === f.niv) && (!f.cur || i.curso === f.cur) && (!f.asi || i.asignatura === f.asi) && (!f.doc || i.email === f.doc));
 }
 function resumir(items, per){
   let ses = 0, suma = 0, compl = 0, horas = 0, sinF = 0, ini = 0;
@@ -1548,21 +1604,140 @@ function resumir(items, per){
   });
   return { planillas: items.length, iniciadas: ini, ses, compl, horas: Math.round(horas), sinF, pc: ses ? Math.round(suma / ses * 100) : 0 };
 }
+const AV_EST = { ok: ["Al día", "#00B752"], lev: ["Leve atraso", "#FFB001"], atr: ["Atrasado", "#FF3500"], sin: ["Sin iniciar", "#B9B8C6"], nd: ["Sin sesiones en el período", "#D5D6DE"] };
+const esCuentaAdmin = i => /^(direcci[oó]n|utp)[.\s_-]/i.test(i.email || "") || /^(direcci[oó]n|utp)\b/i.test(i.nombre || "");
+const hoyISO = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function rangoPer(per){
+  if (per === "anio") return [anio + "-03-01", anio + "-12-15"];
+  if (per === "s1") return [anio + "-03-01", anio + "-07-31"];
+  if (per === "s2") return [anio + "-08-01", anio + "-12-15"];
+  const m = String(+per.slice(1)).padStart(2, "0"), fin = new Date(anio, +per.slice(1), 0).getDate();
+  return [anio + "-" + m + "-01", anio + "-" + m + "-" + fin];
+}
+function fracCal(per){
+  const [a, b] = rangoPer(per), h = hoyISO();
+  if (h <= a) return 0; if (h >= b) return 1;
+  return (new Date(h) - new Date(a)) / (new Date(b) - new Date(a));
+}
+/* Avance real, esperado a hoy y estado de una planilla */
+function evaluar(i, per){
+  const S = i.ses.filter(s => enPeriodo(s, per)), h = hoyISO();
+  if (!i.ses.length) { const esp = Math.round(fracCal(per) * 100); return { real: 0, esp, brecha: -esp, est: "sin", ses: 0, compl: 0 }; }
+  if (!S.length) return { real: 0, esp: 0, brecha: 0, est: "nd", ses: 0, compl: 0 };
+  const real = S.reduce((a, s) => a + s.p, 0) / S.length;
+  const conF = S.filter(s => s.fecha);
+  const esp = conF.length ? conF.filter(s => s.fecha <= h).length / S.length : fracCal(per);
+  const br = Math.round((real - esp) * 100);
+  return { real: Math.round(real * 100), esp: Math.round(esp * 100), brecha: br, est: br >= -5 ? "ok" : br >= -20 ? "lev" : "atr", ses: S.length, compl: S.filter(s => s.p === 1).length };
+}
+function agregar(its){
+  const v = its.map(i => i.ev).filter(e => e.est !== "nd");
+  if (!v.length) return { real: 0, esp: 0, brecha: 0, est: "nd" };
+  const real = Math.round(v.reduce((a, e) => a + e.real, 0) / v.length), esp = Math.round(v.reduce((a, e) => a + e.esp, 0) / v.length), br = real - esp;
+  return { real, esp, brecha: br, est: v.every(e => e.est === "sin") ? "sin" : br >= -5 ? "ok" : br >= -20 ? "lev" : "atr" };
+}
+/* Serie mensual (mar–dic) acumulada: esperado = sesiones con fecha hasta ese mes; real = su planificación */
+function serieMensual(items){
+  const meses = [3,4,5,6,7,8,9,10,11,12], ses = items.flatMap(i => i.ses.filter(s => s.mes >= 3 && s.mes <= 12)), N = ses.length;
+  let ce = 0, cr = 0, cc = 0;
+  const pts = meses.map(m => { const sm = ses.filter(s => s.mes === m); ce += sm.length; cr += sm.reduce((a, s) => a + s.p, 0); cc += sm.filter(s => s.p === 1).length; return { m, esp: N ? ce / N * 100 : 0, real: N ? cr / N * 100 : 0, compl: cc }; });
+  const y = new Date().getFullYear(), mh = anio < y ? 12 : anio > y ? 2 : new Date().getMonth() + 1;
+  return { pts, N, hasta: Math.min(12, mh) };
+}
+function sparkSVG(vals, color){
+  if (vals.length < 2) return "";
+  const w = 110, h = 34, mx = Math.max(...vals, 1), mn = Math.min(...vals);
+  const pts = vals.map((v, k) => (k * w / (vals.length - 1)).toFixed(1) + "," + (h - 3 - (v - mn) / ((mx - mn) || 1) * (h - 6)).toFixed(1)).join(" ");
+  return `<svg width="${w}" height="${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" points="${pts}"/></svg>`;
+}
+function grafHTML(S){
+  if (!S.N) return `<div class="vacio">Aún no hay sesiones con fecha para estos filtros.</div>`;
+  const W = 760, H = 240, L = 44, B = 30, X = k => L + k * (W - L - 14) / 9, Y = v => H - B - v * (H - B - 12) / 100;
+  const nom = ["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  let g = [0,25,50,75,100].map(v => `<line x1="${L}" x2="${W-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEEFF3"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#7A7890">${v}%</text>`).join("");
+  g += nom.map((n, k) => `<text x="${X(k)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#7A7890">${n}</text>`).join("");
+  const pe = S.pts.map((p, k) => X(k).toFixed(1) + "," + Y(p.esp).toFixed(1)).join(" ");
+  const kr = S.hasta - 3, pr = S.pts.slice(0, Math.max(kr + 1, 0));
+  let r = "";
+  if (pr.length) {
+    const lin = pr.map((p, k) => X(k).toFixed(1) + "," + Y(p.real).toFixed(1)).join(" ");
+    r = `<polygon points="${X(0)},${Y(0)} ${lin} ${X(kr)},${Y(0)}" fill="#110833" opacity=".06"/><polyline points="${lin}" fill="none" stroke="#110833" stroke-width="2.5" stroke-linejoin="round"/>`;
+    const u = pr[pr.length - 1], d = Math.round(u.real - u.esp);
+    r += `<circle cx="${X(kr)}" cy="${Y(u.real)}" r="4.5" fill="#110833"/>`;
+    if (d <= -1) {
+      const lx = kr >= 7 ? X(kr) - 112 : X(kr) + 10, ly = Y((u.real + u.esp) / 2) - 12;
+      r += `<line x1="${X(kr)}" x2="${X(kr)}" y1="${Y(u.esp)}" y2="${Y(u.real)}" stroke="#FF3500" stroke-width="1.5"/><rect x="${lx}" y="${ly}" width="102" height="24" rx="5" fill="#FFE7E0"/><text x="${lx+51}" y="${ly+16}" text-anchor="middle" font-size="12" font-weight="700" fill="#B32700">Brecha ${d} pts</text>`;
+    }
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Avance acumulado real comparado con el esperado, de marzo a diciembre">${g}<polyline points="${pe}" fill="none" stroke="#8E8CA3" stroke-width="2" stroke-dasharray="5 5"/>${r}</svg>`;
+}
+function donaHTML(cnt){
+  const orden = ["ok", "lev", "atr", "sin"], tot = orden.reduce((a, k) => a + cnt[k], 0);
+  if (!tot) return `<div class="vacio">Sin planillas para estos filtros.</div>`;
+  const R = 62, C = 2 * Math.PI * R; let off = 0, arcos = "";
+  orden.forEach(k => { if (!cnt[k]) return; const l = C * cnt[k] / tot; arcos += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${AV_EST[k][1]}" stroke-width="18" stroke-dasharray="${Math.max(l - 2, 1).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 80 80)"/>`; off += l; });
+  const pc = Math.round(cnt.ok / tot * 100);
+  return `<div class="av-dona"><svg width="160" height="160" role="img" aria-label="${pc}% de las planillas al día">${arcos}<text x="80" y="80" text-anchor="middle" font-size="26" font-weight="700" fill="#1B1838" font-family="Montserrat,sans-serif">${pc}%</text><text x="80" y="99" text-anchor="middle" font-size="11" fill="#6B6980">al día</text></svg>
+    <div class="av-leg">${orden.map(k => `<div><i style="background:${AV_EST[k][1]}"></i><span>${AV_EST[k][0]}</span><b>${cnt[k]}</b><em>${Math.round(cnt[k] / tot * 100)}%</em></div>`).join("")}</div></div>`;
+}
+const estHTML = k => `<span class="av-est ${k}">${AV_EST[k][0]}</span>`;
+const barHTML = ev => ev.est === "nd" ? `<span class="sub">—</span>` : `<div class="av-bar"><span class="b"><i style="width:${ev.real}%;background:${AV_EST[ev.est][1]}"></i><u style="left:calc(${ev.esp}% - 1px)" title="Esperado a hoy: ${ev.esp}%"></u></span><b>${ev.real}%</b></div>`;
+const brechaHTML = ev => ev.est === "nd" ? "—" : `<b style="color:${ev.brecha < -20 ? "#B32700" : ev.brecha < 0 ? "#7A5200" : "#0B6B35"}">${ev.brecha > 0 ? "+" : ""}${ev.brecha} pts</b>`;
+const actTxt = t => { if (!t) return "nunca"; const d = dias(t); return d <= 0 ? "hoy" : d === 1 ? "hace 1 día" : "hace " + d + " días"; };
+const iniciales = n => String(n || "?").split(/[\s.@]+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join("");
 function pintarAvance(){
-  const per = $("#a-per").value || "anio", items = filtrados(), R = resumir(items, per);
+  const per = $("#a-per").value || "anio", items = filtrados();
+  items.forEach(i => i.ev = evaluar(i, per));
+  const val = items.filter(i => i.ev.est !== "nd"), A = agregar(items), S = serieMensual(items);
+  const cnt = { ok: 0, lev: 0, atr: 0, sin: 0 }; val.forEach(i => cnt[i.ev.est]++);
+  const ses = val.reduce((a, i) => a + i.ev.ses, 0), compl = val.reduce((a, i) => a + i.ev.compl, 0), sinF = items.reduce((a, i) => a + i.ses.filter(s => !s.fecha).length, 0);
+  const hasta = S.pts.slice(0, Math.max(S.hasta - 2, 0));
   const perTxt = $("#a-per").selectedOptions[0] ? $("#a-per").selectedOptions[0].textContent : "Todo el año";
-  $("#a-kpis").innerHTML = [[R.pc + "%", "Avance promedio · " + perTxt, colorPc(R.pc)], [R.compl + " / " + R.ses, "Sesiones completas", "#0357DD"], [R.iniciadas + " / " + R.planillas, "Planillas iniciadas / asignadas", "#00B752"], [R.horas + " h", "Horas en la secuencia", "#FFB001"]]
-    .map(k => `<div class="kpi" style="--c:${k[2]}"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join("");
-  const POR = [["nivel", "Nivel"], ["curso", "Curso"], ["asignatura", "Asignatura"], ["docente", "Docente"]];
-  $("#a-por").innerHTML = POR.map(([v, t]) => `<button role="tab" aria-selected="${v===avPor}" data-v="${v}">${t}</button>`).join("");
-  $$("#a-por button").forEach(b => b.onclick = () => { avPor = b.dataset.v; pintarAvance(); });
-  $("#a-por-t").textContent = POR.find(p => p[0] === avPor)[1].toLowerCase();
-  const campo = i => avPor === "docente" ? i.nombre : i[avPor];
-  const grupos = new Map(); items.forEach(i => { const k = campo(i); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(i); });
-  const filas = [...grupos.entries()].map(([k, its]) => [k, resumir(its, per)]).sort((x, y) => avPor === "nivel" || avPor === "curso" ? String(x[0]).localeCompare(String(y[0])) : y[1].pc - x[1].pc);
-  $("#a-barras").innerHTML = filas.length ? filas.map(([k, r]) => `<div class="fila-b"><span><b>${esc(k)}</b></span><span class="b"><i style="width:${r.pc}%;background:${colorPc(r.pc)}"></i></span><span class="pc">${r.pc}%</span><span class="mt">${r.compl}/${r.ses} ses. · ${r.iniciadas}/${r.planillas} plan.</span></div>`).join("")
-    : `<div class="vacio">No hay asignaciones ni planillas para estos filtros.</div>`;
+  const colB = A.brecha < -20 ? "#B32700" : A.brecha < 0 ? "#7A5200" : "#0B6B35";
+  $("#a-kpis").innerHTML = `
+    <div class="av-k"><span class="t">Avance real · ${esc(perTxt)}</span><div class="f"><div><b>${A.real}%</b><small style="color:${colB}">${A.brecha > 0 ? "+" : ""}${A.brecha} pts vs esperado (${A.esp}%)</small></div>${sparkSVG(hasta.map(p => p.real), "#FF3500")}</div></div>
+    <div class="av-k"><span class="t">Sesiones completas</span><div class="f"><div><b>${compl.toLocaleString("es-CL")}</b><small style="color:var(--texto2)">de ${ses.toLocaleString("es-CL")} sesiones${sinF ? " · " + sinF + " sin fecha" : ""}</small></div>${sparkSVG(hasta.map(p => p.compl), "#110833")}</div></div>
+    <div class="av-k"><span class="t">Planillas al día</span><div class="f"><div><b>${cnt.ok} / ${val.length}</b><small style="color:#7A5200">${cnt.lev} con leve atraso · ${cnt.atr} atrasadas</small></div></div><div class="av-mini"><i style="width:${val.length ? cnt.ok / val.length * 100 : 0}%"></i></div></div>
+    <div class="av-k"><span class="t">Sin iniciar</span><div class="f"><div><b style="color:${cnt.sin ? "#B32700" : "#1B1838"}">${cnt.sin}</b><small style="color:var(--texto2)">planillas asignadas sin sesiones</small></div></div>${cnt.sin ? `<button class="lnk no-print" id="a-ver-sin" type="button">Ver lista →</button>` : ""}</div>`;
+  const vs = $("#a-ver-sin"); if (vs) vs.onclick = () => { avPor = "docente"; avEst = "sin"; $("#a-est").value = "sin"; avLim = 20; pintarAvance(); window.scrollTo({ top: $(".av-det").getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); };
+  $("#a-graf").innerHTML = grafHTML(S);
+  $("#a-dona-sub").textContent = val.length + " planillas asignadas" + (items.length - val.length ? " · " + (items.length - val.length) + " sin sesiones en el período" : "");
+  $("#a-dona").innerHTML = donaHTML(cnt);
+  pintarDetalle(items);
   pintarReporte(items, per);
+}
+function pintarDetalle(items){
+  const POR = [["docente", "Docente"], ["curso", "Curso"], ["asignatura", "Asignatura"], ["nivel", "Nivel"]];
+  $("#a-por").innerHTML = POR.map(([v, t]) => `<button role="tab" type="button" aria-selected="${v === avPor}" data-v="${v}">${t}</button>`).join("");
+  $$("#a-por button").forEach(b => b.onclick = () => { avPor = b.dataset.v; avLim = 20; pintarAvance(); });
+  $("#a-por-t").textContent = POR.find(p => p[0] === avPor)[1].toLowerCase();
+  let filas;
+  if (avPor === "docente") {
+    filas = items.map(i => ({ nom: i.nombre, ini: iniciales(i.nombre), sub: i.asignatura + " · " + i.curso, ev: i.ev, upd: i.updated, url: i.cat ? urlPlanilla(i.cat, i.curso) : "" }));
+  } else {
+    const g = new Map(); items.forEach(i => { const k = i[avPor]; if (!g.has(k)) g.set(k, []); g.get(k).push(i); });
+    filas = [...g.entries()].map(([k, its]) => ({ nom: k, sub: its.length + (its.length === 1 ? " planilla" : " planillas") + " · " + new Set(its.map(i => i.email)).size + " docentes", ev: agregar(its), upd: its.map(i => i.updated).filter(Boolean).sort().pop(), filtro: k }));
+  }
+  if (avEst) filas = filas.filter(f => f.ev.est === avEst);
+  const rk = e => e.est === "nd" ? 999 : e.brecha;
+  filas.sort(avOrd === "nombre" ? (a, b) => String(a.nom).localeCompare(String(b.nom)) : avOrd === "avance" ? (a, b) => (a.ev.est === "nd") - (b.ev.est === "nd") || a.ev.real - b.ev.real : (a, b) => rk(a.ev) - rk(b.ev));
+  const head = `<thead><tr><th>${POR.find(p => p[0] === avPor)[1]}</th><th>${avPor === "docente" ? "Asignatura · Curso" : "Planillas"}</th><th>Avance vs esperado</th><th>Brecha</th><th>Estado</th><th>Última actividad</th><th class="no-print"></th></tr></thead>`;
+  const vis = filas.slice(0, avLim);
+  $("#a-tabla").innerHTML = filas.length ? head + `<tbody>${vis.map(f => `<tr>
+    <td><span class="nm">${f.ini ? `<span class="ini2">${esc(f.ini)}</span>` : ""}${esc(f.nom)}</span></td>
+    <td class="sub">${esc(f.sub)}</td><td>${barHTML(f.ev)}</td><td>${brechaHTML(f.ev)}</td><td>${estHTML(f.ev.est)}</td><td class="sub">${actTxt(f.upd)}</td>
+    <td class="no-print" style="text-align:right">${f.url ? `<a class="ver" href="${esc(f.url)}" target="_blank" rel="noopener">Ver planilla</a>` : f.filtro ? `<button class="ver" type="button" data-f="${esc(f.filtro)}">Ver docentes</button>` : ""}</td></tr>`).join("")}</tbody>`
+    : `<tbody><tr><td class="vacio" style="text-align:center">No hay planillas para estos filtros.</td></tr></tbody>`;
+  const sel = { curso: "#a-cur", asignatura: "#a-asi", nivel: "#a-niv" }[avPor];
+  $$("#a-tabla button.ver").forEach(b => b.onclick = () => { $(sel).value = b.dataset.f; avPor = "docente"; avLim = 20; pintarAvance(); });
+  $("#a-pie").textContent = filas.length ? "Mostrando " + vis.length + " de " + filas.length + (avActual ? " · Actualizado " + avActual.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }) : "") : "";
+  $("#a-mas").style.display = filas.length > avLim ? "" : "none";
+  const mails = [...new Set(items.filter(i => i.ev.est === "atr" || i.ev.est === "sin").map(i => i.email).filter(e => e && e.includes("@")))];
+  const rec = $("#a-recordar"); rec.style.display = mails.length ? "" : "none";
+  if (mails.length) {
+    rec.textContent = "Recordar a atrasados (" + mails.length + ")";
+    rec.href = "mailto:?bcc=" + encodeURIComponent(mails.join(",")) + "&subject=" + encodeURIComponent("Planificación docente " + anio + ": avance pendiente") + "&body=" + encodeURIComponent("Estimado/a docente:\n\nLe recordamos actualizar su planificación en la plataforma del liceo (https://planificacion-lbplcm.github.io/). Según el historial de avance, su planilla tiene sesiones pendientes de completar.\n\nSaludos cordiales,\nUTP · Liceo Bicentenario Politécnico Luis Cruz Martínez");
+  }
 }
 function unidadesTxt(i){
   const c = i.cat, m = c && c.unidades; if (!m || !i.ses.length) return [];
@@ -1599,7 +1774,13 @@ function pintarReporte(items, per){
   };
   $("#a-rep").innerHTML = `<table class="tabla rep"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(celda).join("")}</tr>`).join("")}</tbody></table>`;
 }
-["#a-per", "#a-niv", "#a-cur", "#a-asi", "#a-doc", "#a-rep-tipo"].forEach(id => $(id).onchange = pintarAvance);
+["#a-per", "#a-niv", "#a-cur", "#a-asi", "#a-doc", "#a-excl"].forEach(id => $(id).onchange = () => { avLim = 20; pintarAvance(); });
+$("#a-rep-tipo").onchange = pintarAvance;
+$("#a-est").onchange = () => { avEst = $("#a-est").value; avLim = 20; pintarAvance(); };
+$("#a-ord").onchange = () => { avOrd = $("#a-ord").value; pintarAvance(); };
+$("#a-mas").onclick = () => { avLim += 20; pintarAvance(); };
+$("#a-csv-top").onclick = () => $("#a-csv").click();
+$("#a-imp-top").onclick = () => window.print();
 $("#a-anio").onchange = () => { anio = +$("#a-anio").value; ["#s-anio","#m-anio","#u-anio"].forEach(o => $(o).value = anio); cargarAvance(); };
 $("#a-recargar").onclick = cargarAvance;
 $("#a-imp").onclick = () => window.print();
