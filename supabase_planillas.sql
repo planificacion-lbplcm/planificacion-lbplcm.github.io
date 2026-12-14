@@ -162,3 +162,14 @@ alter table public.asignaciones add column if not exists tipo text not null defa
 create or replace function public.perfiles_sin_cuenta() returns table(email text, nombre text) language sql stable security definer set search_path = '' as $$
   select p.email, p.nombre from public.perfiles p where (select privado.es_utp()) and not exists (select 1 from auth.users u where lower(u.email) = lower(p.email)) order by p.nombre; $$;
 revoke all on function public.perfiles_sin_cuenta() from public, anon; grant execute on function public.perfiles_sin_cuenta() to authenticated;
+
+-- ═══ Puesta en marcha de cuentas (dic 2026) ═══
+-- Para UTP: quién ya ingresó y creó su contraseña, quién sigue con la clave provisoria y su último ingreso.
+create or replace function public.perfiles_estado_cuenta() returns table(email text, debe_cambiar boolean, ultimo_ingreso timestamptz, clave_fecha timestamptz) language sql stable security definer set search_path = '' as $$
+  select lower(u.email)::text,
+         coalesce((u.raw_user_meta_data ->> 'debe_cambiar')::boolean, false),
+         u.last_sign_in_at,
+         nullif(u.raw_user_meta_data ->> 'clave_fecha', '')::timestamptz
+  from auth.users u
+  where (select privado.es_utp()) and u.email is not null; $$;
+revoke all on function public.perfiles_estado_cuenta() from public, anon; grant execute on function public.perfiles_estado_cuenta() to authenticated;

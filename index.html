@@ -342,6 +342,35 @@ main{padding-top:28px}
 .tp-t select{border:1px solid #D5D6DE;border-radius:6px;padding:6px 8px;font-size:13.5px;max-width:220px}
 .tp-pie{padding:12px 18px;border-top:1px solid #EEEFF3;font-size:13px;color:var(--texto3)}
 @media (max-width:900px){.tp-wrap{grid-template-columns:1fr}}
+/* ═════ Docentes · puesta en marcha ═════ */
+.pm-embudo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--borde);border-radius:6px;padding:18px 0;margin-bottom:16px}
+.pm-paso{padding:0 18px;border-left:1px solid var(--borde);min-width:0}.pm-paso:first-child{border-left:0}
+.pm-pt{display:flex;align-items:center;gap:8px;font:600 11px Montserrat,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--texto3)}
+.pm-n{width:22px;height:22px;border-radius:50%;color:#fff;font:700 11px Montserrat,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pm-paso b{display:block;font:700 28px Montserrat,system-ui,sans-serif;color:#1B1838;margin:8px 0 6px}
+.pm-bar{height:8px;border-radius:4px;background:#EEEFF3;overflow:hidden}.pm-bar i{display:block;height:100%;border-radius:4px}
+.pm-paso small{display:block;font-size:13px;color:var(--texto2);margin-top:5px}
+.pm-barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pm-barra input[type=search]{border:1px solid #D5D6DE;border-radius:6px;padding:9px 12px;width:300px;max-width:100%;font-size:14.5px}
+.pm-barra label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--texto2)}
+.pm-barra label input{width:130px;padding:8px 10px;border:1px solid #D5D6DE;border-radius:6px;font-size:14.5px}
+.pm-tablero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start;margin-bottom:16px}
+.pm-col{background:#EEEFF4;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pm-ch{display:flex;align-items:center;gap:8px}.pm-ch i{width:10px;height:10px;border-radius:50%;flex:none}.pm-ch b{font:700 14.5px Montserrat,system-ui,sans-serif}
+.pm-cnt{margin-left:auto;background:#fff;border-radius:999px;padding:1px 9px;font-weight:700;font-size:13px;color:#3E3C55}
+.pm-cs{font-size:13px;color:var(--texto2);margin:-4px 0 4px}
+.pm-todos{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--texto2);cursor:pointer;padding:0 2px}
+.pm-card{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--borde);border-radius:6px;padding:9px 11px;cursor:default}
+.pm-card input,.pm-todos input{width:17px;height:17px;accent-color:var(--noche);flex:none;cursor:pointer}
+.pm-ct{flex:1;min-width:0}.pm-ct b{display:block;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-ct small{display:block;font-size:12.5px;color:var(--texto2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-vacio{font-size:13px;color:var(--texto3);text-align:center;padding:10px 0}
+.pm-mas{align-self:center;font-size:13.5px}
+.pm-full{width:100%;justify-content:center;margin-top:4px}
+.pm-dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pm-dos .panel p{color:var(--texto2);font-size:14.5px;margin:4px 0 12px}
+@media (max-width:1100px){.pm-tablero{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-embudo{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}}
+@media (max-width:640px){.pm-tablero,.pm-dos{grid-template-columns:1fr}.pm-embudo{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -558,10 +587,8 @@ main{padding-top:28px}
     </section>
     <!-- Docentes -->
     <section id="t-docentes" class="hidden">
-      <div class="hola"><div><div class="mig">Administración · Docentes</div><h1>Docentes y roles</h1><p>Gestión de cuentas institucionales del personal docente. Al primer ingreso, cada docente crea su propia contraseña.</p></div>
-        <div class="herr"><button class="btn sec" id="d-b-imp" type="button">Importar listado</button><button class="btn pri" id="d-b-add" type="button">Agregar docente</button></div></div>
-      <div class="kpis" id="d-kpis"></div>
-      <div class="hidden" id="d-pend"></div>
+      <div class="hola"><div><div class="mig">Administración · Docentes</div><h1 id="d-h1">Docentes y roles</h1><p id="d-sub">Gestión de cuentas institucionales del personal docente. Al primer ingreso, cada docente crea su propia contraseña.</p></div>
+        <div class="herr"><button class="btn sec" id="d-b-vista" type="button">Ver como tabla</button><button class="btn sec" id="d-b-imp" type="button">Importar listado</button><button class="btn pri" id="d-b-add" type="button">Agregar docente</button></div></div>
       <div class="dos hidden" id="d-forms" style="margin-bottom:18px">
         <form class="panel" id="d-form">
           <h2>Agregar docente</h2>
@@ -580,10 +607,23 @@ main{padding-top:28px}
           <button class="btn sec" style="margin-top:12px" type="submit">Agregar lista</button>
         </form>
       </div>
+      <div id="d-vista-tabla" class="hidden">
+      <div class="kpis" id="d-kpis"></div>
+      <div class="hidden" id="d-pend"></div>
       <div class="panel" style="padding:0">
         <div class="d-tabs"><div class="pest" role="tablist" id="d-filtro"></div><input id="d-buscar" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar docente"></div>
         <div class="scroll"><table class="tabla"><thead><tr><th>Docente</th><th>Rol</th><th>Estado de la cuenta</th><th>Asignaturas / módulos <span id="d-anio"></span></th><th style="text-align:right">N.º</th><th></th></tr></thead><tbody id="d-filas"></tbody></table></div>
         <div class="tp-pie" id="d-pie"></div></div>
+      </div>
+      <div id="d-vista-pm">
+        <div class="pm-embudo" id="d-embudo"></div>
+        <div class="pm-barra"><input id="d-pm-buscar" type="search" placeholder="Buscar docente por nombre o correo" aria-label="Buscar docente"><label>Clave provisoria para activar <input id="d-pm-clave" value="LBPLCM2026" autocomplete="off"></label></div>
+        <div class="pm-tablero" id="d-tablero"></div>
+        <div class="pm-dos">
+          <div class="panel"><h2>Credenciales para entregar en persona</h2><p>Al activar o restablecer cuentas se abre una hoja por docente con su correo, la clave provisoria y los pasos para el primer ingreso. Útil para el Consejo de Profesores.</p><button class="btn sec" id="d-pm-imp" type="button">Activar seleccionados e imprimir</button></div>
+          <div class="panel"><h2>Mensaje para el primer ingreso</h2><p>Copia un mensaje con la dirección de la plataforma y los pasos para entrar, listo para pegar en el correo o en el grupo de docentes. No incluye la clave.</p><button class="btn sec" id="d-pm-copiar" type="button">Copiar mensaje</button></div>
+        </div>
+      </div>
     </section>
   </main>
 </div>
@@ -1637,7 +1677,7 @@ $("#d-b-add").onclick = () => { $("#d-forms").classList.remove("hidden"); $("#d-
 $("#d-b-imp").onclick = () => { $("#d-forms").classList.remove("hidden"); $("#d-lista").focus(); };
 let dCuenta = {}, dAsig = {};
 async function cargarDocentes(){
-  const [d, a, sc] = await Promise.all([sb.from("perfiles").select("*").order("nombre"), sb.from("asignaciones").select("docente_email,planilla,modulo").eq("anio", anio), sb.rpc("perfiles_sin_cuenta")]);
+  const [d, a, sc, ec, ap] = await Promise.all([sb.from("perfiles").select("*").order("nombre"), sb.from("asignaciones").select("docente_email,planilla,modulo").eq("anio", anio), sb.rpc("perfiles_sin_cuenta"), sb.rpc("perfiles_estado_cuenta"), sb.from("avance_planillas").select("email").eq("anio", anio)]);
   if (d.error) { toast("No se pudo cargar la lista de docentes.", true); return; }
   docentes = d.data || [];
   const pend = (sc.data || []).filter(p => !/\.lbplcm@/.test(p.email));
@@ -1649,7 +1689,10 @@ async function cargarDocentes(){
     .map(k => `<div class="kpi"><b style="color:${k[2]}">${k[1]}</b><span>${k[0]}</span></div>`).join("");
   $("#d-anio").textContent = anio;
   pintarPendientes(pend);
+  dEstado = ec && !ec.error && ec.data ? Object.fromEntries(ec.data.map(x => [String(x.email).toLowerCase(), x])) : null;
+  dPlanif = new Set(((ap && ap.data) || []).map(x => String(x.email).toLowerCase()));
   pintarTablaDocentes();
+  verVistaDocentes();
 }
 function pintarTablaDocentes(){
   const yo = user.email.toLowerCase(), q = norm($("#d-buscar").value || "");
@@ -1722,6 +1765,115 @@ $("#d-masivo").onsubmit = async e => {
   const lista = $("#d-lista").value.split(/\n+/).map(l => l.split(/[,;\t]/).map(x => x.trim())).filter(x => x[0]).map(([email, ...n]) => ({ email: email.toLowerCase(), nombre: n.join(" ").trim() || null, rol: "docente" }));
   if (!lista.length) return toast("Pega al menos una línea: correo, nombre.", true);
   if (await agregarDocentes(lista)) $("#d-lista").value = "";
+};
+/* ───────── Docentes · Puesta en marcha de cuentas ───────── */
+let dVista = (() => { try { return localStorage.getItem("lbplcm-doc-vista") || "pm"; } catch(_) { return "pm"; } })();
+let dEstado = null, dPlanif = new Set(), pmSel = { listos: new Set(), clave: new Set() }, pmTodos = {};
+const esInstitucional = e => /\.lbplcm@/.test(e || "");
+function verVistaDocentes(){
+  const pm = dVista === "pm";
+  $("#d-vista-pm").classList.toggle("hidden", !pm); $("#d-vista-tabla").classList.toggle("hidden", pm);
+  $("#d-b-vista").textContent = pm ? "Ver como tabla" : "Ver puesta en marcha";
+  $("#d-h1").textContent = pm ? "Puesta en marcha de cuentas" : "Docentes y roles";
+  $("#d-sub").textContent = pm ? "Lleva a cada docente desde el registro hasta su primera planilla." : "Gestión de cuentas institucionales del personal docente. Al primer ingreso, cada docente crea su propia contraseña.";
+  if (pm) pintarPuestaEnMarcha();
+}
+$("#d-b-vista").onclick = () => { dVista = dVista === "pm" ? "tabla" : "pm"; try { localStorage.setItem("lbplcm-doc-vista", dVista); } catch(_){} verVistaDocentes(); };
+$("#d-pm-buscar").oninput = () => pintarPuestaEnMarcha();
+function etapaDe(p){
+  if (!dCuenta[p.email]) return "falta";
+  if (sinCuenta.has(p.email)) return "listos";
+  if (dEstado && dEstado[p.email] && dEstado[p.email].debe_cambiar) return "clave";
+  return "activos";
+}
+function pintarPuestaEnMarcha(){
+  if (!$("#d-tablero")) return;
+  const todos = docentes.filter(p => !esInstitucional(p.email));
+  const q = norm($("#d-pm-buscar").value || "");
+  const N = todos.length || 1;
+  const conAsig = todos.filter(p => dCuenta[p.email]).length;
+  const conCuenta = todos.filter(p => !sinCuenta.has(p.email)).length;
+  const ingresaron = dEstado ? todos.filter(p => !sinCuenta.has(p.email) && !(dEstado[p.email] && dEstado[p.email].debe_cambiar)).length : null;
+  const planif = todos.filter(p => dPlanif.has(p.email)).length;
+  const pasos = [["Registrados", todos.length, "#110833"], ["Con asignaturas", conAsig, "#3827C8"], ["Cuenta creada", conCuenta, "#0357DD"], ["Ya ingresaron", ingresaron, "#00B752"], ["Planificando", planif, "#FFB001"]];
+  $("#d-embudo").innerHTML = pasos.map(([t, v, c], k) => `<div class="pm-paso"><div class="pm-pt"><span class="pm-n" style="background:${c}">${k + 1}</span><span>${t}</span></div>
+    <b>${v === null ? "—" : v}</b><div class="pm-bar"><i style="width:${v === null ? 0 : Math.round(v / N * 100)}%;background:${c}"></i></div><small>${v === null ? "Requiere actualizar la base de datos" : Math.round(v / N * 100) + "% del personal"}</small></div>`).join("");
+  const filtra = p => !q || norm(p.nombre || "").includes(q) || p.email.includes(q);
+  const grupos = { falta: [], listos: [], clave: [], activos: [] };
+  todos.forEach(p => grupos[etapaDe(p)].push(p));
+  const asigTxt = p => { const a = dAsig[p.email] ? [...dAsig[p.email]] : []; return a.length ? a.slice(0, 2).join(" · ") + (a.length > 2 ? " y " + (a.length - 2) + " más" : "") + " · " + dCuenta[p.email] + (dCuenta[p.email] === 1 ? " curso" : " cursos") : ""; };
+  const hace = t => { if (!t) return ""; const d = dias(t); return d <= 0 ? "hoy" : d === 1 ? "hace 1 día" : "hace " + d + " días"; };
+  const COLS = [
+    ["falta", "Falta asignar", "Asigna asignaturas en Panel UTP", "#FF3500", p => `<span style="color:#B32700">Sin asignaturas ${anio}</span>`],
+    ["listos", "Listos para activar", "Tienen asignaturas; falta crear su cuenta", "#3827C8", p => esc(asigTxt(p))],
+    ["clave", "Clave entregada", "Esperando su primer ingreso", "#0357DD", p => { const e = dEstado && dEstado[p.email]; return "Clave provisoria " + (e && e.clave_fecha ? hace(e.clave_fecha) : "entregada"); }],
+    ["activos", "Activos", "Ya ingresaron y crearon su contraseña", "#00B752", p => { const e = dEstado && dEstado[p.email]; return (dPlanif.has(p.email) ? "Planificando" : "Sin planillas aún") + (e && e.ultimo_ingreso ? " · ingresó " + hace(e.ultimo_ingreso) : ""); }]
+  ];
+  $("#d-tablero").innerHTML = COLS.map(([k, t, sub, c, txt]) => {
+    const lista = grupos[k].filter(filtra), sel = pmSel[k], lim = pmTodos[k] ? lista.length : 8;
+    const marcable = k === "listos" || k === "clave";
+    let pie = "";
+    if (k === "falta" && grupos.falta.length) pie = `<button class="btn sec pm-full" type="button" data-pm="utp">Ir a Panel UTP</button>`;
+    if (k === "listos" && grupos.listos.length) pie = `<button class="btn pri pm-full" type="button" data-pm="activar">${sel.size ? "Activar " + sel.size + " seleccionad" + (sel.size === 1 ? "o" : "os") : "Activar a los " + grupos.listos.length}</button>`;
+    if (k === "clave" && grupos.clave.length) pie = `<button class="btn sec pm-full" type="button" data-pm="reimprimir" ${sel.size ? "" : "disabled"}>${sel.size ? "Restablecer e imprimir (" + sel.size + ")" : "Marca a quién restablecer"}</button>`;
+    if (k === "clave" && !dEstado) return `<div class="pm-col"><div class="pm-ch"><i style="background:${c}"></i><b>${t}</b></div><div class="pm-cs">${sub}</div><div class="vacio" style="font-size:13.5px">Para separar a quienes aún no ingresan, falta aplicar la actualización de la base de datos (función <code>perfiles_estado_cuenta</code>).</div></div>`;
+    return `<div class="pm-col"><div class="pm-ch"><i style="background:${c}"></i><b>${t}</b><span class="pm-cnt">${grupos[k].length}</span></div><div class="pm-cs">${sub}</div>
+      ${marcable && lista.length ? `<label class="pm-todos"><input type="checkbox" data-todos="${k}" ${lista.length && lista.every(p => sel.has(p.email)) ? "checked" : ""}> Marcar todos</label>` : ""}
+      ${lista.slice(0, lim).map(p => `<label class="pm-card"><span class="ini2">${esc((p.nombre || p.email).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase())}</span><span class="pm-ct"><b>${esc(p.nombre || p.email)}</b><small>${txt(p)}</small></span>${marcable ? `<input type="checkbox" data-sel="${k}" value="${esc(p.email)}" ${sel.has(p.email) ? "checked" : ""} aria-label="Seleccionar a ${esc(p.nombre || p.email)}">` : ""}</label>`).join("") || `<div class="pm-vacio">${q ? "Sin resultados" : "Nadie en esta etapa"}</div>`}
+      ${lista.length > lim ? `<button class="linkbtn pm-mas" type="button" data-mas="${k}">Ver todos (${lista.length})</button>` : pmTodos[k] && lista.length > 8 ? `<button class="linkbtn pm-mas" type="button" data-mas="${k}">Ver menos</button>` : ""}
+      ${pie}</div>`;
+  }).join("");
+  $$("#d-tablero [data-sel]").forEach(ch => ch.onchange = () => { const s = pmSel[ch.dataset.sel]; ch.checked ? s.add(ch.value) : s.delete(ch.value); pintarPuestaEnMarcha(); });
+  $$("#d-tablero [data-todos]").forEach(ch => ch.onchange = () => { const k = ch.dataset.todos, s = pmSel[k]; grupos[k].filter(filtra).forEach(p => ch.checked ? s.add(p.email) : s.delete(p.email)); pintarPuestaEnMarcha(); });
+  $$("#d-tablero [data-mas]").forEach(b => b.onclick = () => { pmTodos[b.dataset.mas] = !pmTodos[b.dataset.mas]; pintarPuestaEnMarcha(); });
+  const bu = $('#d-tablero [data-pm="utp"]'); if (bu) bu.onclick = () => tab("utp");
+  const ba = $('#d-tablero [data-pm="activar"]'); if (ba) ba.onclick = () => activarYImprimir(ba, grupos.listos.filter(p => !pmSel.listos.size || pmSel.listos.has(p.email)), "crear");
+  const br = $('#d-tablero [data-pm="reimprimir"]'); if (br) br.onclick = () => activarYImprimir(br, grupos.clave.filter(p => pmSel.clave.has(p.email)), "restablecer");
+}
+async function activarYImprimir(btn, lista, accion){
+  if (!lista.length) return;
+  const clave = $("#d-pm-clave").value.trim();
+  if (clave.length < 8) return toast("La clave provisoria debe tener al menos 8 caracteres.", true);
+  const verbo = accion === "crear" ? "Se crearán las cuentas de " : "Se restablecerá la clave de ";
+  if (!confirm(verbo + lista.length + (lista.length === 1 ? " docente" : " docentes") + " con la clave provisoria «" + clave + "».\nLuego se abrirá la hoja de credenciales para imprimir. ¿Continuar?")) return;
+  const txt = btn.textContent; btn.disabled = true; btn.textContent = accion === "crear" ? "Activando…" : "Restableciendo…";
+  const res = await cuentas(accion, lista.map(p => ({ email: p.email, nombre: p.nombre, rol: p.rol || "docente", clave })));
+  btn.disabled = false; btn.textContent = txt;
+  if (!res) return;
+  const okMails = new Set(res.filter(x => x.ok).map(x => x.email)), mal = res.filter(x => !x.ok);
+  toast(mal.length ? "Listas " + okMails.size + "; con problema: " + mal.map(x => x.email).join(", ") : "Listo: " + okMails.size + (okMails.size === 1 ? " cuenta" : " cuentas") + " con clave provisoria.", !!mal.length);
+  const hechos = lista.filter(p => okMails.has(p.email));
+  if (hechos.length) imprimirCredenciales(hechos, clave);
+  pmSel.listos.clear(); pmSel.clave.clear();
+  cargarDocentes();
+}
+function imprimirCredenciales(lista, clave){
+  const url = location.origin + location.pathname;
+  const hoja = p => `<section><div class="cab"><b>Planificación docente · LBPLCM</b><span>Liceo Bicentenario Politécnico Luis Cruz Martínez · Puerto Natales</span></div>
+    <h2>${esc(p.nombre || p.email)}</h2>
+    <table><tr><th>Ingresa en</th><td>${esc(url)}</td></tr><tr><th>Correo</th><td>${esc(p.email)}</td></tr><tr><th>Clave provisoria</th><td class="cl">${esc(clave)}</td></tr></table>
+    <ol><li>Abre la dirección e ingresa con tu correo institucional y la clave provisoria.</li><li>La plataforma te pedirá crear tu propia contraseña.</li><li>En «Planificar» verás las asignaturas y cursos que UTP te asignó.</li></ol>
+    <p class="pie">¿Problemas para ingresar? Acércate a UTP para restablecer tu clave.</p></section>`;
+  const html = `<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><title>Credenciales de acceso</title><style>
+    @page{size:letter;margin:14mm}body{font-family:'Source Sans 3',Arial,sans-serif;color:#110833;margin:0}
+    section{border:1px solid #C9CAD4;border-radius:6px;padding:16px 20px;margin-bottom:12mm;break-inside:avoid;page-break-inside:avoid}
+    .cab{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #FFB001;padding-bottom:8px;font-size:12px;color:#6B6980}.cab b{color:#110833;font-size:13px}
+    h2{font:700 19px Montserrat,Arial,sans-serif;margin:12px 0 8px}table{border-collapse:collapse;font-size:14px;margin-bottom:8px}th{text-align:left;color:#6B6980;font-weight:600;padding:4px 16px 4px 0}td{padding:4px 0}
+    td.cl{font:700 17px monospace;letter-spacing:.06em}ol{font-size:13.5px;margin:6px 0 6px 18px;padding:0}.pie{font-size:12px;color:#6B6980;margin:6px 0 0}</style></head><body>${lista.map(hoja).join("")}</body></html>`;
+  const f = document.createElement("iframe");
+  f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch(_) { toast("No se pudo abrir la impresión.", true); } setTimeout(() => f.remove(), 60000); }, 400);
+}
+$("#d-pm-copiar").onclick = async () => {
+  const t = "Estimado/a docente:\n\nYa tienes acceso a la plataforma de planificación del liceo.\n1. Ingresa en " + location.origin + location.pathname + "\n2. Usa tu correo institucional @slepm.cl y la clave provisoria que te entregó UTP.\n3. Al entrar, crea tu propia contraseña. En «Planificar» verás tus asignaturas y cursos.\n\nSaludos,\nUTP · Liceo Bicentenario Politécnico Luis Cruz Martínez";
+  try { await navigator.clipboard.writeText(t); toast("Mensaje copiado. Pégalo en el correo o en el grupo de docentes."); } catch(_) { prompt("Copia este mensaje:", t); }
+};
+$("#d-pm-imp").onclick = () => {
+  const sel = docentes.filter(p => pmSel.listos.has(p.email));
+  if (!sel.length) return toast("Marca docentes en «Listos para activar»: la hoja se imprime al activar sus cuentas.", true);
+  const b = $('#d-tablero [data-pm="activar"]'); if (b) b.click();
 };
 
 /* ───────── Arranque ───────── */
