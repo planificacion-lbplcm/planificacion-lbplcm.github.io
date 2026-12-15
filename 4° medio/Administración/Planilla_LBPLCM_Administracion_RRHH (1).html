@@ -2634,11 +2634,31 @@ function limpiar(){ document.body.classList.remove("pd-on"); const pd=$("pd"); i
 window.addEventListener("beforeprint", armar);
 window.addEventListener("afterprint", limpiar);
 const abrir = window.openPdfModal;
+/* Cada curso imprime sus propios módulos: 3° Medio = especialidad, 4° Medio = mención */
+const SEC = { 3:"esp", 4:"coc" };
+function cursoActual(){ const q=new URLSearchParams(location.search), c=q.get("curso")||"", m=c.match(/^([34])°/); return m ? { curso:c, n:+m[1], anio:q.get("anio") } : null; }
+function enlaceOtro(){
+  const a=cursoActual(); if(!a) return null;
+  const n=a.n===3?4:3, curso=a.curso.replace(/^[34]°/, n+"°"), q=new URLSearchParams({curso}); if(a.anio) q.set("anio",a.anio);
+  return { curso, n, url:encodeURI(decodeURI(location.pathname).replace(/[34]° medio/, n+"° medio"))+"?"+q };
+}
+function avisoPdf(texto, error){
+  let p=$("pdf-aviso"); if(!p){ p=document.createElement("p"); p.id="pdf-aviso"; p.setAttribute("role","status"); const x=document.querySelector("#pdf-modal .modal-actions"); x.parentNode.insertBefore(p,x); }
+  const o=error?null:enlaceOtro();
+  p.style.cssText="margin:12px 0 0;padding:10px 12px;border-radius:8px;font-size:14px;line-height:1.45;color:#110833;border-left:4px solid "+(error?"#FF3500;background:#FFF1ED":"#0357DD;background:#E8F0FC");
+  p.innerHTML=e(texto)+(o?` <a href="${e(o.url)}" style="color:#0357DD;font-weight:700">Abrir la planilla de ${e(o.curso)} →</a>`:"");
+}
 window.openPdfModal = function(){
+  const s=$("pdf-seccion"), a=cursoActual();
+  if(a){ [...s.options].forEach(o=>{ const ajena=o.value!==SEC[a.n] && !(o.value!=="all" && MODULOS.some((m,i)=>m.seccion===o.value&&datos(i).con)); o.hidden=o.disabled=ajena; }); s.value=SEC[a.n]; }
   abrir();
+  if(a) avisoPdf(`Se imprimen los módulos de ${a.curso}. ¿Buscas los de ${a.n===3?"4°":"3°"} Medio?`);
   const d=$("pdf-docente"); try{ if(d&&!d.value) d.value=localStorage.getItem(LK)||""; }catch(_){}
 };
 window.doPrint = function(){
+  const sec=val("pdf-seccion","all"), id=val("pdf-modulo","all"), a=cursoActual();
+  if(!MODULOS.some((m,i)=>(sec==="all"||m.seccion===sec)&&(id==="all"||m.id===id)&&datos(i).con))
+    return avisoPdf((id==="all"?"Esta sección no tiene":"Este módulo no tiene")+" planificación"+(a?" en "+a.curso:"")+", así que el PDF saldría vacío.", true);
   try{ localStorage.setItem(LK, val("pdf-docente","").trim()); }catch(_){}
   closePdfModal(); armar(); setTimeout(()=>window.print(),200);
 };
