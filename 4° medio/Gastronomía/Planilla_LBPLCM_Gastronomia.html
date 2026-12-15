@@ -2597,5 +2597,114 @@ window.LBPLCM_guardarAhora = () => guardar(true);
 if (document.readyState === "complete") setTimeout(arrancar, 300); else window.addEventListener("load", () => setTimeout(arrancar, 300));
 })();
 </script>
+<style id="lbplcm-impresion-css">
+#pd{display:none}
+@media print{
+ @page{size:legal landscape;margin:12mm 12mm 14mm;
+  @bottom-left{content:"Liceo Bicentenario Politécnico Luis Cruz Martínez · Puerto Natales";font:400 8pt 'Source Sans 3',sans-serif;color:#555}
+  @bottom-right{content:"Página " counter(page) " de " counter(pages);font:600 8pt 'Source Sans 3',sans-serif;color:#555}}
+ html,body.pd-on{background:#fff!important;margin:0!important;padding:0!important}
+ body.pd-on>*:not(#pd){display:none!important}
+ body.pd-on #pd{display:block!important}
+ #pd,#pd *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+ #pd{font:400 10pt/1.35 'Source Sans 3',system-ui,sans-serif;color:#110833;padding-right:1.5pt!important}
+ #pd p,#pd h1,#pd h2,#pd h3{margin:0;color:#110833}
+ #pd table{width:100%;border-collapse:collapse!important;border-spacing:0!important;page-break-inside:auto;background:#fff}
+ #pd table{display:table!important}#pd thead{display:table-header-group!important}#pd tbody{display:table-row-group!important}#pd tfoot{display:table-row-group!important}
+ #pd tr{display:table-row!important}#pd th,#pd td{display:table-cell!important;position:static!important;float:none!important;width:auto!important;min-width:0!important;max-width:none!important;border-radius:0!important}
+ #pd td::before,#pd th::before{content:none!important}
+ #pd .cab{display:flex;align-items:center;gap:14pt;border-bottom:3pt solid #FFB001;padding-bottom:8pt;margin-bottom:10pt}
+ #pd .cab img{width:58pt;height:58pt;object-fit:contain;flex:none}
+ #pd .cab .in{font:700 9pt Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#0357DD}
+ #pd .cab h1{font:800 18pt/1.2 Montserrat,sans-serif}
+ #pd .cab .me{margin-left:auto;text-align:right;font-size:10pt;white-space:nowrap}
+ #pd h2{font:800 14pt/1.25 Montserrat,sans-serif;margin:0 0 6pt;padding:6pt 10pt;background:#110833;color:#fff;border-left:6pt solid #FFB001;break-after:avoid}
+ #pd h3{font:700 10.5pt Montserrat,sans-serif;margin:10pt 0 4pt;color:#0357DD;break-after:avoid}
+ #pd .mod{break-before:page}
+ #pd .mod.pri{break-before:auto}
+ #pd .ses,#pd .res{table-layout:fixed!important}
+ #pd .ficha th{width:96pt!important;text-align:left;vertical-align:top;font:700 9pt Montserrat,sans-serif;background:#EEF2FA!important;color:#110833;padding:4pt 7pt;border:.6pt solid #B9C1D3!important;text-transform:none;letter-spacing:0}
+ #pd .ficha td{vertical-align:top;padding:4pt 7pt;border:.6pt solid #B9C1D3!important}
+ #pd .ficha tr,#pd .res tr{break-inside:avoid}
+ #pd .ses thead{display:table-header-group}
+ #pd .ses thead th,#pd .res th{font:700 8.5pt Montserrat,sans-serif;text-align:left;background:#DDE6F7!important;color:#110833;padding:4pt 6pt;border:.6pt solid #9AA6C0!important;text-transform:none;letter-spacing:0;white-space:normal}
+ #pd .ses td,#pd .res td{vertical-align:top;padding:4pt 6pt;border:.6pt solid #B9C1D3!important;font-size:9.5pt;line-height:1.3}
+ #pd .ses tr{break-inside:avoid}
+ #pd .ses .sem td{background:#FFF3D6!important;font:700 9pt Montserrat,sans-serif;break-after:avoid}
+ #pd .ses .ti{font-weight:700;display:block;margin-bottom:1pt}
+ #pd .ce{text-align:center!important;white-space:nowrap}
+ #pd .res{margin-top:4pt}
+ #pd .res tfoot td{font-weight:700;background:#EEF2FA!important}
+}
+</style>
+<script id="lbplcm-impresion">
+/* LBPLCM · Documento de impresión: se arma con los datos de la planilla, no con la pantalla */
+(function(){
+"use strict";
+const e = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const val = (id,d) => { const x=$(id); return x && x.value ? x.value : d; };
+const fch = f => f ? f.split("-").reverse().join("-") : "";
+const LK = "lbplcm_pdf_docente";
+function datos(i){
+  const ses = (modSecuencias[i]||[]).slice(), obs = val("obs-"+i,""), m = obs.match(/Docente:\s*([^.\n]+)/);
+  const ae = MODULOS[i].ae.filter((_,j)=>{ const c=document.querySelector(`input[data-t=ae][data-i="${i}"][data-j="${j}"]`); return c&&c.checked; });
+  const inst = INSTRUMENTOS.filter((_,j)=>{ const c=document.querySelector(`input[data-t=inst][data-i="${i}"][data-j="${j}"]`); return c&&c.checked; });
+  const est = modEstrategias[i]||[], rec = val("rec-"+i,"");
+  return { i, mod:MODULOS[i], ses, ae, inst, est, rec, obs:m?obs.replace(m[0],"").replace(/^[\s.]+/,""):obs, doc:m?m[1].trim():"",
+    horas:ses.reduce((s,x)=>s+(+x.horas||0),0), con:!!(ses.length||ae.length||est.length||rec||obs) };
+}
+function estNombre(i,k){ const l=(modEstrategias[i]||[]).find(x=>x.key===k); return (ALL_EST_MAP[k]||l||{label:""}).label; }
+function cuerpo(o){ return e(o).split(/\n+/).filter(Boolean).map(l=>l.replace(/^(Objetivo|Inicio|Desarrollo|Cierre|Actividad|Tarea|Evaluación|Materiales|Nota|Entrega):/,"<b>$1:</b>")).join("<br>"); }
+function periodo(d){ const f=d.ses.map(s=>s.fecha).filter(Boolean).sort(); return f.length ? fch(f[0])+" al "+fch(f[f.length-1]) : "Sin fechas asignadas"; }
+function modulo(d, n, conSes, docente){
+  const doc = d.doc||docente, fila=(t,h)=>h?`<tr><th>${t}</th><td>${h}</td></tr>`:"";
+  let h = `<section class="mod${n?"":" pri"}"><h2>${e(d.mod.nombre)}</h2><table class="ficha"><tbody>`
+    + fila("Docente", e(doc))
+    + fila("Planificación", d.ses.length?`${d.ses.length} sesiones · ${d.horas} horas pedagógicas · ${periodo(d)}`:"")
+    + fila("Objetivo de Aprendizaje", d.mod.oa.split(/\n+/).filter(Boolean).map(e).join("<br>"))
+    + fila("Aprendizajes Esperados", d.mod.ae.map((a,j)=>(d.ae.includes(a)?`<b>AE ${j+1}.</b> ${e(a)}`:"")).filter(Boolean).join("<br>"))
+    + fila("OA Genéricos", (typeof modOAG!=="undefined"?OAG.filter(g=>modOAG[d.i]&&modOAG[d.i].has(g.l)).map(g=>`<b>${g.l}</b> ${e(g.t)}`).join(" · "):""))
+    + fila("Estrategias", d.est.map(x=>e(x.label)).join(" · "))
+    + fila("Evaluación", d.inst.map(e).join(" · "))
+    + fila("Recursos", e(d.rec)) + fila("Observaciones", e(d.obs)) + "</tbody></table>";
+  if(conSes && d.ses.length){
+    let sem=0, f="";
+    d.ses.forEach(s=>{
+      const q = s.fecha ? (+s.fecha.slice(5,7)<=7 && s.fecha.slice(5)<"07-15" ? 1 : 2) : sem;
+      if(q&&q!==sem){ sem=q; f+=`<tr class="sem"><td colspan="7">${q===1?"Primer semestre":"Segundo semestre"}</td></tr>`; }
+      f+=`<tr><td class="ce">${e(s.sesNum)}</td><td class="ce">${fch(s.fecha)||"—"}</td><td class="ce">${e(s.horas)}</td><td><span class="ti">${e(s.titulo)}</span>${cuerpo(s.obs)}</td><td class="ce">${(s.aes||[]).map(a=>a+1).join(", ")||"—"}</td><td>${(s.ests||[]).map(k=>e(estNombre(d.i,k))).filter(Boolean).join("; ")}</td><td>${(s.insts||[]).map(k=>e(INSTRUMENTOS[k])).join("; ")}</td></tr>`;
+    });
+    h += `<h3>Secuencia de sesiones</h3><table class="ses"><colgroup><col style="width:4%"><col style="width:8%"><col style="width:4.5%"><col style="width:48.5%"><col style="width:5%"><col style="width:17%"><col style="width:13%"></colgroup><thead><tr><th class="ce">N°</th><th class="ce">Fecha</th><th class="ce">Horas</th><th>Sesión y actividades</th><th class="ce">AE</th><th>Estrategias</th><th>Evaluación</th></tr></thead><tbody>${f}</tbody></table>`;
+  }
+  return h+"</section>";
+}
+function armar(){
+  const sec=val("pdf-seccion","all"), id=val("pdf-modulo","all"), conSes=val("pdf-seq","yes")==="yes", docente=val("pdf-docente","").trim();
+  let L = MODULOS.map((m,i)=>i).filter(i=>(sec==="all"||MODULOS[i].seccion===sec)&&(id==="all"||MODULOS[i].id===id)).map(datos);
+  if(id==="all" && L.some(d=>d.con)) L = L.filter(d=>d.con);   // los módulos vacíos no se imprimen
+  const C = window.LBPLCM_CLOUD||{}, Q = new URLSearchParams(location.search), curso = Q.get("curso")||C.nivel||"", anio = Q.get("anio")||new Date().getFullYear();
+  const img = document.querySelector(".print-header-logo img"), hoy = new Date().toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"});
+  const ns = L.reduce((s,d)=>s+d.ses.length,0), nh = L.reduce((s,d)=>s+d.horas,0);
+  let h = `<header class="cab">${img?`<img src="${img.src}" alt="">`:""}<div><div class="in">Liceo Bicentenario Politécnico Luis Cruz Martínez</div><h1>Planificación ${e(anio)}${curso?" · "+e(curso):""}</h1><div>Especialidad ${e(C.asignatura||"Administración RR.HH.")} · Puerto Natales</div></div><div class="me"><b>Fecha de emisión</b><br>${hoy}</div></header>`;
+  if(L.length>1) h += `<h3 style="margin-top:0">Resumen de la planificación</h3><table class="res"><colgroup><col style="width:42%"><col style="width:22%"><col style="width:8%"><col style="width:8%"><col style="width:20%"></colgroup><thead><tr><th>Módulo</th><th>Docente</th><th class="ce">Sesiones</th><th class="ce">Horas</th><th>Período</th></tr></thead><tbody>${L.map(d=>`<tr><td>${e(d.mod.nombre)}</td><td>${e(d.doc||docente)||"—"}</td><td class="ce">${d.ses.length}</td><td class="ce">${d.horas}</td><td>${d.ses.length?periodo(d):"—"}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2">Total</td><td class="ce">${ns}</td><td class="ce">${nh}</td><td></td></tr></tfoot></table>`;
+  h += L.map((d,k)=>modulo(d,L.length>1?1:k,conSes,docente)).join("");
+  let pd=$("pd"); if(!pd){ pd=document.createElement("div"); pd.id="pd"; document.body.appendChild(pd); }
+  pd.innerHTML=h; document.body.classList.add("pd-on");
+}
+function limpiar(){ document.body.classList.remove("pd-on"); const pd=$("pd"); if(pd) pd.innerHTML=""; }
+window.addEventListener("beforeprint", armar);
+window.addEventListener("afterprint", limpiar);
+const abrir = window.openPdfModal;
+window.openPdfModal = function(){
+  abrir();
+  const d=$("pdf-docente"); try{ if(d&&!d.value) d.value=localStorage.getItem(LK)||""; }catch(_){}
+};
+window.doPrint = function(){
+  try{ localStorage.setItem(LK, val("pdf-docente","").trim()); }catch(_){}
+  closePdfModal(); armar(); setTimeout(()=>window.print(),200);
+};
+})();
+</script>
 </body>
 </html>

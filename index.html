@@ -463,15 +463,16 @@ main{padding-top:28px}
 
     <!-- Mis planificaciones / descarga masiva -->
     <section id="t-mis" class="hidden">
-      <div class="hola"><div><div class="mig">Planificación · Mis planificaciones</div><h1 id="mis-tit">Mis planificaciones</h1><p>Marca las que quieras y descárgalas juntas en un archivo .zip.</p></div>
+      <div class="hola"><div><div class="mig">Planificación · Mis planificaciones</div><h1 id="mis-tit">Mis planificaciones</h1><p>Marca las que quieras y descárgalas en PDF, listas para imprimir o entregar.</p></div>
         <div class="herr">
           <select id="m-anio" aria-label="Año"></select>
           <select id="m-alcance" aria-label="Alcance" class="solo-utp"><option value="mias">Solo mías</option><option value="liceo">Todo el liceo</option></select>
-          <button class="btn pri" id="m-zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="m-zip-t">Descargar seleccionadas</span></button>
+          <button class="btn pri" id="m-pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="m-pdf-t">Descargar en PDF</span></button>
+          <button class="btn sec" id="m-zip"><span id="m-zip-t">Respaldo (.json)</span></button>
         </div></div>
       <div class="scroll"><table class="tabla"><thead><tr><th style="width:44px"><input type="checkbox" id="m-todas" aria-label="Seleccionar todas" checked></th><th>Asignatura</th><th>Curso</th><th class="col-doc solo-utp">Docente</th><th>Sesiones</th><th>Inicio</th><th>Último cambio</th><th>Versión</th><th></th></tr></thead><tbody id="m-filas"></tbody></table></div>
       <div class="dos" style="margin-top:18px">
-        <div class="panel" style="border-left:5px solid #0357DD"><b class="mont">Qué trae el .zip:</b> una carpeta por curso con el respaldo .json de cada planilla (se abre con «Cargar» dentro de la planilla) y un resumen del avance (.csv, se abre en Excel).</div>
+        <div class="panel" style="border-left:5px solid #0357DD"><b class="mont">Descargar en PDF:</b> un documento por planilla, en tamaño oficio. Si marcas varias, llegan en un .zip con una carpeta por curso.<br><b class="mont">Respaldo (.json):</b> copia de cada planilla para volver a abrirla con «Cargar», más un resumen del avance (.csv, se abre en Excel).</div>
         <div class="panel" style="border-left:5px solid #00B752"><b class="mont">Todo está guardado.</b> La nube conserva hasta 40 versiones anteriores de cada planilla.</div>
       </div>
     </section>
@@ -1091,13 +1092,13 @@ async function cargarMis(){
 }
 $("#m-alcance").onchange = cargarMis;
 $("#m-todas").onchange = () => { $$(".m-chk").forEach(c => c.checked = $("#m-todas").checked); contarSel(); };
-function contarSel(){ const n = $$(".m-chk:checked").length; $("#m-zip-t").textContent = n ? "Descargar " + n + (n === 1 ? " seleccionada" : " seleccionadas") : "Descargar seleccionadas"; $("#m-zip").disabled = !n; }
+function contarSel(){ const n = $$(".m-chk:checked").length; $("#m-pdf-t").textContent = n > 1 ? "Descargar " + n + " en PDF" : "Descargar en PDF"; $("#m-zip-t").textContent = "Respaldo (.json)"; $("#m-zip").disabled = $("#m-pdf").disabled = !n; }
 /* Sesiones registradas en la planilla (secuencia de sesiones o módulos) */
 function avanceDe(d){
   try {
     let n = 0;
     const contar = v => { if (Array.isArray(v)) n += v.length; };
-    if (d) { contar(d.sesiones); contar(d.secuencia); if (Array.isArray(d.modSecuencias)) d.modSecuencias.forEach(contar); }
+    if (d) { contar(d.sesiones); contar(d.secuencia); if (Array.isArray(d.modulos)) d.modulos.forEach(m => m && contar(m.secuencias)); if (Array.isArray(d.modSecuencias)) d.modSecuencias.forEach(contar); }
     return { n, txt: n ? n + (n === 1 ? " sesión" : " sesiones") : "Iniciada" };
   } catch(e){ return { n: 0, txt: "—" }; }
 }
@@ -1106,10 +1107,40 @@ async function cargarJSZip(){
   await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
 }
 const limpio = s => String(s || "").normalize("NFC").replace(/[\\/:*?"<>|#&']/g, "").replace(/\s+/g, " ").trim();
+function bajar(blob, nombre){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+async function cargarPDF(){
+  if (window.LBPDF) return;
+  await new Promise((ok, ko) => { const s = document.createElement("script"); s.charset = "utf-8"; s.src = "pdf/lbplcm-pdf.js?v=1"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+}
+$("#m-pdf").onclick = async () => {
+  const elegidas = $$(".m-chk:checked").map(c => filasMis[+c.dataset.i]);
+  if (!elegidas.length) return;
+  $("#m-pdf").disabled = $("#m-zip").disabled = true; $("#m-pdf-t").textContent = "Preparando…";
+  try {
+    await cargarPDF(); if (elegidas.length > 1) await cargarJSZip();
+    const liceo = $("#m-alcance").value === "liceo" && esUTP(), nombres = {}; nombres[user.email.toLowerCase()] = (perfil && perfil.nombre) || "";
+    if (liceo) { const r = await sb.from("perfiles").select("email,nombre"); (r.data || []).forEach(p => nombres[p.email] = p.nombre || ""); }
+    const zip = elegidas.length > 1 ? new JSZip() : null, fallas = []; let hechas = 0;
+    for (const f of elegidas) {
+      const c = POR_ID[f.planilla], nom = limpio(c ? etiqueta(c) : f.asignatura || f.planilla);
+      $("#m-pdf-t").textContent = "Preparando " + (hechas + fallas.length + 1) + " de " + elegidas.length + "…";
+      try {
+        if (!c) throw new Error("planilla sin ruta");
+        const blob = await LBPDF.crear({ data: f.data, curso: f.curso, anio: f.anio, asignatura: f.asignatura || etiqueta(c) }, { ruta: c.ruta, docente: nombres[f.email] || "" });
+        const archivo = "Planificacion " + f.anio + " " + limpio(f.curso) + " " + nom.replace(/\.+$/, "") + ".pdf";
+        if (zip) zip.file(limpio(f.curso) + (liceo ? "/" + limpio(f.email.split("@")[0]) : "") + "/" + archivo, blob); else bajar(blob, archivo);
+        hechas++;
+      } catch (e) { console.error(f.planilla, e); fallas.push(nom + " " + f.curso); }
+    }
+    if (zip && hechas) bajar(await zip.generateAsync({ type: "blob" }), "Planificaciones_LBPLCM_" + anio + "_PDF.zip");
+    if (fallas.length) toast("No se pudo crear el PDF de: " + fallas.join(", ") + ".", true); else toast(hechas === 1 ? "PDF descargado." : "Descarga lista: " + hechas + " PDF.");
+  } catch(e){ console.error(e); toast("No se pudo preparar el PDF. Revisa tu conexión.", true); }
+  contarSel();
+};
 $("#m-zip").onclick = async () => {
   const elegidas = $$(".m-chk:checked").map(c => filasMis[+c.dataset.i]);
   if (!elegidas.length) return;
-  $("#m-zip").disabled = true; $("#m-zip-t").textContent = "Preparando…";
+  $("#m-zip").disabled = $("#m-pdf").disabled = true; $("#m-zip-t").textContent = "Preparando…";
   try {
     await cargarJSZip();
     const zip = new JSZip(), liceo = $("#m-alcance").value === "liceo" && esUTP();

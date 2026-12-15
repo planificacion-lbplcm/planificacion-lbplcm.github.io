@@ -4,8 +4,9 @@ Planillas curriculares del Liceo Bicentenario Politécnico Luis Cruz Martínez (
 
 Sitio: https://planificacion-lbplcm.github.io/
 
-- `index.html`: portada (ingreso con correo @slepm.cl, Panel UTP, descarga masiva).
+- `index.html`: portada (ingreso con correo @slepm.cl, Panel UTP, descarga masiva en PDF).
 - Carpetas `1° medio` a `4° medio`: las planillas, con guardado automático en Supabase.
+- `pdf/`: generador de los PDF de las planificaciones (pdfmake, fuentes y sello).
 - `supabase_planillas.sql`: respaldo del esquema de la base de datos.
 
 Las planillas no deben contener datos de estudiantes.
